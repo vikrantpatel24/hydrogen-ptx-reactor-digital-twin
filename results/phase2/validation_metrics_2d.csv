@@ -1,0 +1,3 @@
+flow_L_h,number_of_experimental_points,temperature_MAE_K,temperature_RMSE_K,temperature_mean_bias_K,temperature_max_abs_error_K,model_peak_centerline_C,model_peak_z_m,highest_selected_experimental_T_C_approx,highest_selected_experimental_z_m_approx,model_conversion_1D_pct,model_conversion_2D_pct,measured_conversion_pct,published_2D_conversion_pct,model_1D_conversion_error_pp,model_2D_conversion_error_pp
+300,8,6.0063003783227025,6.621345286558675,-6.0063003783227025,10.523776848433187,183.3844077998436,0.124,193.9,0.13,100.0,99.65587054127141,90.0,94.0,10.0,9.655870541271412
+150,8,4.730220586463773,5.698264273240733,-4.730220586463773,10.639347145941144,183.38440785079217,0.062,192.3,0.14,100.0,99.99999999996501,100.0,100.0,0.0,-3.498712430882733e-11
