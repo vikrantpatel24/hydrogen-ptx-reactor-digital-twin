@@ -1,0 +1,28 @@
+
+THERMAL ENERGY BALANCE
+Positive heat flow = outward
+
+inlet
+  Convection: -0.0260378487 W
+  Conduction: -0.0082588890 W
+  Net:        -0.0342967376 W
+outlet
+  Convection: 0.0000000003 W
+  Conduction: 0.0000000000 W
+  Net:        0.0000000003 W
+reactorWall
+  Convection: 0.0000000000 W
+  Conduction: 0.0342967365 W
+  Net:        0.0342967365 W
+wedgeMinus
+  Convection: -0.0000000000 W
+  Conduction: 0.0000000000 W
+  Net:        -0.0000000000 W
+wedgePlus
+  Convection: -0.0000000000 W
+  Conduction: 0.0000000000 W
+  Net:        -0.0000000000 W
+
+FINAL RESULTS
+Energy residual:  -0.0000000009 W
+Energy imbalance: 0.00000250 %

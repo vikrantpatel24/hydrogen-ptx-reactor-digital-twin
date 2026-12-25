@@ -1,0 +1,47 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : postProcess -func fieldMinMax(T) -latestTime
+Date   : Dec 25 2026
+Time   : 22:36:40
+Host   : VikrantPatel
+PID    : 2795
+--> FOAM Warning : 
+    From Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 552
+    PWD is not the cwd() - reverting to physical description
+I/O    : uncollated
+--> FOAM Warning : 
+    From Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 552
+    PWD is not the cwd() - reverting to physical description
+Case   : /home/vikrant24/OpenFOAM/hydrogen-ptx-reactor/phase4/01_wall_cooled_nonreacting_300Lh_fluxCheck
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 20
+
+Time = 20
+
+Reading fields:
+    volScalarField: T
+
+Executing functionObjects
+fieldMinMax fieldMinMax(T) write:
+    min(T) = 445.1499998 in cell 8723 at location (0.003520455638 -1.491694129e-20 0.873)
+    max(T) = 465.15 in cell 0 at location (0.0006660321477 0 0)
+
+
+End
+
