@@ -1,0 +1,80 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : blockMesh
+Date   : Dec 25 2026
+Time   : 21:57:48
+Host   : VikrantPatel
+PID    : 2395
+I/O    : uncollated
+Case   : /home/vikrant24/OpenFOAM/hydrogen-ptx-reactor/phase3/04_mesh_study/radial_fine
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Creating block mesh from "system/blockMeshDict"
+Creating block edges
+No non-planar block faces defined
+Creating topology blocks
+
+Creating topology patches - from boundary section
+
+Creating block mesh topology
+
+Check topology
+
+	Basic statistics
+		Number of internal faces : 0
+		Number of boundary faces : 6
+		Number of defined boundary faces : 6
+		Number of undefined boundary faces : 0
+	Checking patch -> block consistency
+
+
+Detected collapsed blocks - using merge points instead of merge topology
+
+Creating block offsets
+Creating merge list (geometric search)...
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale (1 1 1)
+    Block 0 cell size :
+        i : 0.0005 .. 0.0005
+        j : 0 .. 0
+        k : 0.002 .. 0.002
+
+No patch pairs to merge
+
+Writing polyMesh with 0 cellZones
+----------------
+Mesh Information
+----------------
+  boundingBox: (0 -0.00087238775 0) (0.01998096443 0.00087238775 0.9)
+  nPoints: 36531
+  nCells: 18000
+  nFaces: 72040
+  nInternalFaces: 35510
+----------------
+Patches
+----------------
+  patch 0 (start: 35510 size: 40) name: inlet
+  patch 1 (start: 35550 size: 40) name: outlet
+  patch 2 (start: 35590 size: 450) name: reactorWall
+  patch 3 (start: 36040 size: 18000) name: wedgeMinus
+  patch 4 (start: 54040 size: 18000) name: wedgePlus
+  patch 5 (start: 72040 size: 0) name: axis
+
+End
+

@@ -1,0 +1,102 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+scale 1;
+
+// Reactor length = 0.9 m
+// Reactor radius = 0.02 m
+// Total wedge angle = 5 degrees
+
+vertices
+(
+    (0             0              0)
+    (0.01998096443 -0.00087238775  0)
+    (0.01998096443  0.00087238775  0)
+
+    (0             0              0.9)
+    (0.01998096443 -0.00087238775  0.9)
+    (0.01998096443  0.00087238775  0.9)
+);
+
+blocks
+(
+    hex (0 1 2 0 3 4 5 3)
+    (20 1 450)
+    simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+
+        faces
+        (
+            (0 0 2 1)
+        );
+    }
+
+    outlet
+    {
+        type patch;
+
+        faces
+        (
+            (3 4 5 3)
+        );
+    }
+
+    reactorWall
+    {
+        type wall;
+
+        faces
+        (
+            (1 2 5 4)
+        );
+    }
+
+    wedgeMinus
+    {
+        type wedge;
+
+        faces
+        (
+            (0 1 4 3)
+        );
+    }
+
+    wedgePlus
+    {
+        type wedge;
+
+        faces
+        (
+            (0 3 5 2)
+        );
+    }
+
+    axis
+    {
+        type empty;
+
+        faces
+        (
+            (0 3 3 0)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);

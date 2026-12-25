@@ -1,0 +1,41 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : topoSet
+Date   : Dec 25 2026
+Time   : 21:57:46
+Host   : VikrantPatel
+PID    : 2379
+I/O    : uncollated
+Case   : /home/vikrant24/OpenFOAM/hydrogen-ptx-reactor/phase3/04_mesh_study/radial_coarse
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create polyMesh for time = 0
+
+Reading topoSetDict
+
+Time = 0
+    mesh not changed.
+Created cellSet packedBedCells
+    Applying source boxToCell
+    Adding cells with centre within boxes 1((-0.1 -0.1 -0.1) (0.1 0.1 1))
+    cellSet packedBedCells now size 4500
+Created cellZoneSet packedBed
+    Applying source setToCellZone
+    Adding all cells from cell set: packedBedCells ...
+    cellZoneSet packedBed now size 4500
+
+End
+

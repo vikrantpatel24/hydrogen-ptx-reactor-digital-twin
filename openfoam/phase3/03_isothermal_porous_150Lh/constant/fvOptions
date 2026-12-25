@@ -1,0 +1,46 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+packedBedResistance
+{
+    type            explicitPorositySource;
+    active          true;
+
+    selectionMode   cellZone;
+    cellZone        packedBed;
+
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        packedBed;
+
+        type            DarcyForchheimer;
+
+        DarcyForchheimerCoeffs
+        {
+            d d [0 -2 0 0 0 0 0]
+            (124815089 124815089 124815089);
+
+            f f [0 -1 0 0 0 0 0]
+            (12620.1923 12620.1923 12620.1923);
+
+            coordinateSystem
+            {
+                type    cartesian;
+                origin  (0 0 0);
+
+                rotation
+                {
+                    type    axes;
+                    e1      (1 0 0);
+                    e2      (0 1 0);
+                }
+            }
+        }
+    }
+}

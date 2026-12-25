@@ -1,0 +1,2371 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam
+Date   : Dec 25 2026
+Time   : 21:57:49
+Host   : VikrantPatel
+PID    : 2400
+I/O    : uncollated
+Case   : /home/vikrant24/OpenFOAM/hydrogen-ptx-reactor/phase3/04_mesh_study/radial_fine
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+SIMPLE: convergence criteria
+    field p	 tolerance 1e-08
+    field U	 tolerance 1e-08
+
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type laminar
+Selecting laminar stress model Stokes
+No MRF models present
+
+Creating finite volume options from "constant/fvOptions"
+
+Selecting finite volume options type explicitPorositySource
+    Source: packedBedResistance
+    - selecting cells using cellZones (packedBed)
+    - selected 18000 cell(s) with volume 1.568803374e-05
+Porosity region packedBedResistance:
+    selecting model: DarcyForchheimer
+    creating porous zone: packedBed
+    origin: (0 0 0) e1: (1 0 0) e2: (0 1 0)
+    local bounds: (0.01998096443 0.0017447755 0.9)
+
+
+Starting time loop
+
+surfaceFieldValue inletAverage:
+    operation     = areaAverage
+
+
+surfaceFieldValue outletAverage:
+    operation     = areaAverage
+
+
+Time = 1
+
+smoothSolver:  Solving for Ux, Initial residual = 0.2335169157, Final residual = 1.264115331e-05, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.1456996848, Final residual = 8.374486139e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1, Final residual = 6.192436511e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1, Final residual = 0.02808567057, No Iterations 340
+time step continuity errors : sum local = 0.0007277086619, global = -5.934294261e-06, cumulative = -5.934294261e-06
+ExecutionTime = 0.21 s  ClockTime = 0 s
+
+surfaceFieldValue inletAverage write:
+    total faces   = 40
+    total area    = 1.74311486e-05
+
+    areaAverage(inlet) of p = 445.4963197
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    total faces   = 40
+    total area    = 1.74311486e-05
+
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.293153197e-08 -8.535017544e-20 0.08437585335)
+
+Time = 2
+
+smoothSolver:  Solving for Ux, Initial residual = 0.2829179222, Final residual = 1.659257178e-05, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.2674544632, Final residual = 1.610282248e-05, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.9969199869, Final residual = 6.251403731e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.00495848704, Final residual = 0.0001295087156, No Iterations 340
+time step continuity errors : sum local = 0.0009186754403, global = -7.525588829e-06, cumulative = -1.345988309e-05
+ExecutionTime = 0.33 s  ClockTime = 0 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 990.6312485
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (3.065730228e-08 -2.391548955e-19 0.08059928185)
+
+Time = 3
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1889235926, Final residual = 1.104542538e-05, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.1948587976, Final residual = 1.175198074e-05, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.9837367993, Final residual = 6.185220325e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.002153086452, Final residual = 0.0001028484159, No Iterations 339
+time step continuity errors : sum local = 0.001620182129, global = -1.447205785e-05, cumulative = -2.793194094e-05
+ExecutionTime = 0.44 s  ClockTime = 0 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1423.710408
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (2.35431045e-08 -5.310703937e-19 0.08470532741)
+
+Time = 4
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1689048367, Final residual = 9.625222656e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.1415478349, Final residual = 8.509732761e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.9490299657, Final residual = 5.945532176e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.001215245563, Final residual = 4.444234769e-05, No Iterations 339
+time step continuity errors : sum local = 0.001003742352, global = -9.034456872e-06, cumulative = -3.696639781e-05
+ExecutionTime = 0.6 s  ClockTime = 0 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1666.088867
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.89488446e-09 -7.58445829e-19 0.09175912772)
+
+Time = 5
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1280762094, Final residual = 6.879467491e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.1003880938, Final residual = 5.994925057e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.9562208799, Final residual = 5.962100296e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.0007535160639, Final residual = 2.950801569e-05, No Iterations 338
+time step continuity errors : sum local = 0.0007775467089, global = -7.655738185e-06, cumulative = -4.462213599e-05
+ExecutionTime = 0.71 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1733.272678
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-3.293381789e-08 -9.330830297e-19 0.09822353625)
+
+Time = 6
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1536190623, Final residual = 8.729601384e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.06869614565, Final residual = 4.072297016e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.9435339665, Final residual = 5.854389893e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.0004662102043, Final residual = 1.838089513e-05, No Iterations 337
+time step continuity errors : sum local = 0.0005025806053, global = 4.937194503e-06, cumulative = -3.968494149e-05
+ExecutionTime = 0.82 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1686.627659
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.104132141e-08 -1.066168559e-18 0.1024069399)
+
+Time = 7
+
+smoothSolver:  Solving for Ux, Initial residual = 0.2669465178, Final residual = 1.60458498e-05, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.04602977293, Final residual = 2.710667921e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.9075652772, Final residual = 5.612882187e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.0003459184873, Final residual = 9.686079664e-06, No Iterations 339
+time step continuity errors : sum local = 0.0002573187772, global = 2.189016689e-06, cumulative = -3.74959248e-05
+ExecutionTime = 0.93 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1593.573709
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.054666286e-08 -1.083197008e-18 0.104106549)
+
+Time = 8
+
+smoothSolver:  Solving for Ux, Initial residual = 0.3807783442, Final residual = 2.247263345e-05, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.03300550947, Final residual = 1.912140853e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.7948066162, Final residual = 4.908640411e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.0003761186266, Final residual = 1.06815133e-05, No Iterations 339
+time step continuity errors : sum local = 0.0002679776184, global = 2.343851534e-06, cumulative = -3.515207327e-05
+ExecutionTime = 1.04 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1504.214207
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-3.259282788e-08 -1.180562621e-18 0.1039714962)
+
+Time = 9
+
+smoothSolver:  Solving for Ux, Initial residual = 0.25706197, Final residual = 1.485820665e-05, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02597755427, Final residual = 1.492191348e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.3981227764, Final residual = 2.447133668e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.0003362786678, Final residual = 9.161766608e-06, No Iterations 339
+time step continuity errors : sum local = 0.0002170178795, global = 1.902582208e-06, cumulative = -3.324949106e-05
+ExecutionTime = 1.14 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1444.078569
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.976106731e-08 -1.256374888e-18 0.1029034536)
+
+Time = 10
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1460883489, Final residual = 8.181042079e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02353836216, Final residual = 1.349933042e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.8051934976, Final residual = 4.978210475e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.0002520747564, Final residual = 1.202820477e-05, No Iterations 338
+time step continuity errors : sum local = 0.0002736905111, global = 2.682816112e-06, cumulative = -3.056667495e-05
+ExecutionTime = 1.26 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1417.807641
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.940078905e-09 -1.314619401e-18 0.1016650753)
+
+Time = 11
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1242761394, Final residual = 6.950763518e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02175759865, Final residual = 1.2517342e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.8269513371, Final residual = 5.117788367e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.0001566359565, Final residual = 7.250452779e-06, No Iterations 5
+time step continuity errors : sum local = 0.0001620741234, global = 1.369937483e-05, cumulative = -1.686730011e-05
+ExecutionTime = 1.29 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1417.759153
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (7.377860897e-09 -1.188279997e-18 0.1007163877)
+
+Time = 12
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1690426826, Final residual = 9.82443406e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02075057697, Final residual = 1.194586629e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.7840891704, Final residual = 4.855940602e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.0001143198731, Final residual = 2.990617629e-06, No Iterations 338
+time step continuity errors : sum local = 6.687739973e-05, global = -6.036785718e-07, cumulative = -1.747097868e-05
+ExecutionTime = 1.41 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1431.258059
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.116975324e-08 -1.17530265e-18 0.1002069774)
+
+Time = 13
+
+smoothSolver:  Solving for Ux, Initial residual = 0.2746362922, Final residual = 1.620618825e-05, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02094091067, Final residual = 1.21100643e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.6553465115, Final residual = 4.060016502e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 0.0001010601524, Final residual = 4.11566457e-06, No Iterations 338
+time step continuity errors : sum local = 9.29323314e-05, global = -8.461531058e-07, cumulative = -1.831713179e-05
+ExecutionTime = 1.55 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1448.014153
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.01849397e-08 -1.16645648e-18 0.1000862233)
+
+Time = 14
+
+smoothSolver:  Solving for Ux, Initial residual = 0.2794352271, Final residual = 1.636949064e-05, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02073102348, Final residual = 1.20800277e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.2977674534, Final residual = 1.841052085e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 8.480475124e-05, Final residual = 3.870333094e-06, No Iterations 338
+time step continuity errors : sum local = 8.841923427e-05, global = -8.236808183e-07, cumulative = -1.914081261e-05
+ExecutionTime = 1.68 s  ClockTime = 1 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1461.396768
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (6.131032877e-09 -9.894011701e-19 0.1002088647)
+
+Time = 15
+
+smoothSolver:  Solving for Ux, Initial residual = 0.173236137, Final residual = 1.000660426e-05, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02112670348, Final residual = 1.227730645e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.2393060336, Final residual = 1.481722819e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.161297194e-05, Final residual = 2.846870935e-06, No Iterations 338
+time step continuity errors : sum local = 6.563483337e-05, global = -6.260646799e-07, cumulative = -1.976687729e-05
+ExecutionTime = 1.8 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1468.909465
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.122364115e-09 -9.368577432e-19 0.100423532)
+
+Time = 16
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0977943332, Final residual = 5.504631871e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02149456988, Final residual = 1.25110228e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.3456142698, Final residual = 2.140595668e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 4.284041443e-05, Final residual = 1.539786191e-06, No Iterations 338
+time step continuity errors : sum local = 3.567897716e-05, global = -3.648148549e-07, cumulative = -2.013169214e-05
+ExecutionTime = 1.92 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1471.01324
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-3.052605244e-09 -1.067752853e-18 0.1006217465)
+
+Time = 17
+
+smoothSolver:  Solving for Ux, Initial residual = 0.07422609368, Final residual = 4.188964477e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02071134238, Final residual = 1.206290729e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.3241704397, Final residual = 2.007700956e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 2.925784806e-05, Final residual = 8.70560425e-07, No Iterations 336
+time step continuity errors : sum local = 2.019929282e-05, global = 1.107117092e-07, cumulative = -2.002098043e-05
+ExecutionTime = 2.05 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1469.600975
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.736190084e-09 -1.086840653e-18 0.1007509358)
+
+Time = 18
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1063899055, Final residual = 6.281292294e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02062064041, Final residual = 1.204109253e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.2356460627, Final residual = 1.459237362e-05, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 2.240296365e-05, Final residual = 5.801246192e-07, No Iterations 338
+time step continuity errors : sum local = 1.34468128e-05, global = 1.21345463e-07, cumulative = -1.989963497e-05
+ExecutionTime = 2.17 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1466.750181
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.624646409e-09 -1.099380034e-18 0.1008040872)
+
+Time = 19
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1283720891, Final residual = 7.485188958e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02048519362, Final residual = 1.195762013e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.1103924365, Final residual = 6.835133954e-06, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.843878938e-05, Final residual = 6.710583045e-07, No Iterations 338
+time step continuity errors : sum local = 1.552415354e-05, global = 1.432725908e-07, cumulative = -1.975636238e-05
+ExecutionTime = 2.29 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1464.003486
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-3.384265667e-09 -1.279748904e-18 0.1008006465)
+
+Time = 20
+
+smoothSolver:  Solving for Ux, Initial residual = 0.1069556213, Final residual = 6.093630737e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.01998112024, Final residual = 1.161208549e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.01237633812, Final residual = 7.598095126e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.424887483e-05, Final residual = 5.985127228e-07, No Iterations 338
+time step continuity errors : sum local = 1.382006796e-05, global = 1.299749139e-07, cumulative = -1.962638747e-05
+ExecutionTime = 2.4 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.149092
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.701701968e-09 -1.336918681e-18 0.1007681813)
+
+Time = 21
+
+smoothSolver:  Solving for Ux, Initial residual = 0.07072456996, Final residual = 3.933205087e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02090672188, Final residual = 1.227052847e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.08676570524, Final residual = 5.371828845e-06, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.087260048e-05, Final residual = 4.1186158e-07, No Iterations 338
+time step continuity errors : sum local = 9.498293627e-06, global = 9.457927802e-08, cumulative = -1.953180819e-05
+ExecutionTime = 2.52 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1461.334013
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.553589823e-10 -1.205915802e-18 0.1007301783)
+
+Time = 22
+
+smoothSolver:  Solving for Ux, Initial residual = 0.04346574287, Final residual = 2.372716172e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02116126213, Final residual = 1.235556265e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.1012266624, Final residual = 6.269237348e-06, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 7.59948723e-06, Final residual = 3.234539347e-07, No Iterations 7
+time step continuity errors : sum local = 7.455432249e-06, global = 6.88311859e-07, cumulative = -1.884349633e-05
+ExecutionTime = 2.54 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1461.331857
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (7.234898193e-10 -1.01886832e-18 0.1007009774)
+
+Time = 23
+
+smoothSolver:  Solving for Ux, Initial residual = 0.03736977336, Final residual = 2.150274068e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0198155308, Final residual = 1.158270724e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.07518155924, Final residual = 4.656149708e-06, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 5.085114017e-06, Final residual = 1.495418417e-07, No Iterations 337
+time step continuity errors : sum local = 3.44689766e-06, global = -3.153436708e-08, cumulative = -1.88750307e-05
+ExecutionTime = 2.66 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1461.741001
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (9.859726947e-10 -8.742091017e-19 0.1006851593)
+
+Time = 24
+
+smoothSolver:  Solving for Ux, Initial residual = 0.04268141487, Final residual = 2.501128688e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02016723466, Final residual = 1.177692208e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.03883001616, Final residual = 2.404777866e-06, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 4.035879439e-06, Final residual = 1.040010242e-07, No Iterations 338
+time step continuity errors : sum local = 2.397881988e-06, global = -2.195911846e-08, cumulative = -1.889698981e-05
+ExecutionTime = 2.76 s  ClockTime = 2 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.253321
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (8.60625236e-10 -1.103593525e-18 0.1006812716)
+
+Time = 25
+
+smoothSolver:  Solving for Ux, Initial residual = 0.03755033552, Final residual = 2.168027811e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02009200035, Final residual = 1.178802681e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.008791994846, Final residual = 5.434241392e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 3.319707613e-06, Final residual = 1.066509046e-07, No Iterations 338
+time step continuity errors : sum local = 2.459844759e-06, global = -2.304350496e-08, cumulative = -1.892003332e-05
+ExecutionTime = 2.9 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.664371
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (5.28502895e-10 -1.201115962e-18 0.1006849073)
+
+Time = 26
+
+smoothSolver:  Solving for Ux, Initial residual = 0.02653718745, Final residual = 1.484736828e-06, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02008304084, Final residual = 1.172959879e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.009208188061, Final residual = 5.696889322e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 2.459361932e-06, Final residual = 8.732185318e-08, No Iterations 338
+time step continuity errors : sum local = 2.014593161e-06, global = -1.934346146e-08, cumulative = -1.893937678e-05
+ExecutionTime = 3.03 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.896344
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.549032583e-10 -1.272949836e-18 0.1006914333)
+
+Time = 27
+
+smoothSolver:  Solving for Ux, Initial residual = 0.01645033046, Final residual = 8.892354975e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02026241487, Final residual = 1.183067546e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.01567337233, Final residual = 9.705173179e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.799246267e-06, Final residual = 5.626554115e-08, No Iterations 338
+time step continuity errors : sum local = 1.298299005e-06, global = -1.320706077e-08, cumulative = -1.895258384e-05
+ExecutionTime = 3.15 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.962453
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.434361504e-10 -1.329812437e-18 0.1006975077)
+
+Time = 28
+
+smoothSolver:  Solving for Ux, Initial residual = 0.01106496466, Final residual = 6.131002007e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02019262342, Final residual = 1.182586448e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.01441309856, Final residual = 8.925782222e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.185940065e-06, Final residual = 5.120913648e-08, No Iterations 335
+time step continuity errors : sum local = 1.181675007e-06, global = 8.879238038e-09, cumulative = -1.89437046e-05
+ExecutionTime = 3.26 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.92026
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-2.567965789e-10 -1.287973441e-18 0.1007014966)
+
+Time = 29
+
+smoothSolver:  Solving for Ux, Initial residual = 0.01034155269, Final residual = 6.025468012e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02063485764, Final residual = 1.205553271e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.009392720261, Final residual = 5.816614354e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 9.270091588e-07, Final residual = 3.101361168e-08, No Iterations 337
+time step continuity errors : sum local = 7.15632375e-07, global = 6.912366523e-09, cumulative = -1.893679224e-05
+ExecutionTime = 3.38 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.833361
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-2.549033092e-10 -1.339452617e-18 0.1007031615)
+
+Time = 30
+
+smoothSolver:  Solving for Ux, Initial residual = 0.009948660191, Final residual = 5.797338502e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02050221437, Final residual = 1.198784821e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.003845096605, Final residual = 2.38090335e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 7.218379934e-07, Final residual = 1.797612779e-08, No Iterations 338
+time step continuity errors : sum local = 4.147709875e-07, global = 3.760443894e-09, cumulative = -1.893303179e-05
+ExecutionTime = 3.5 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.749181
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.920921811e-10 -1.295268101e-18 0.1007030835)
+
+Time = 31
+
+smoothSolver:  Solving for Ux, Initial residual = 0.007656802598, Final residual = 4.382699972e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02051878744, Final residual = 1.197298134e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.0003469973408, Final residual = 2.116458085e-08, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 5.594791606e-07, Final residual = 1.690922004e-08, No Iterations 338
+time step continuity errors : sum local = 3.901314799e-07, global = 3.654100739e-09, cumulative = -1.892937769e-05
+ExecutionTime = 3.61 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.692096
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.054907679e-10 -1.344750374e-18 0.1007021033)
+
+Time = 32
+
+smoothSolver:  Solving for Ux, Initial residual = 0.005170543519, Final residual = 2.876308114e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02083066225, Final residual = 1.213815006e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.002434610892, Final residual = 1.507319086e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 3.961604011e-07, Final residual = 1.262670424e-08, No Iterations 338
+time step continuity errors : sum local = 2.913117957e-07, global = 2.931179425e-09, cumulative = -1.892644651e-05
+ExecutionTime = 3.72 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.666807
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-2.449736258e-11 -1.470282446e-18 0.1007009424)
+
+Time = 33
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0033360716, Final residual = 1.833442796e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02078297466, Final residual = 1.209532577e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.002821560996, Final residual = 1.747538437e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 2.862846827e-07, Final residual = 1.325247613e-08, No Iterations 9
+time step continuity errors : sum local = 3.057448424e-07, global = 3.591096952e-08, cumulative = -1.889053554e-05
+ExecutionTime = 3.75 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.666721
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (3.485300888e-11 -1.310864767e-18 0.1007000481)
+
+Time = 34
+
+smoothSolver:  Solving for Ux, Initial residual = 0.002618912924, Final residual = 1.496554287e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02057495632, Final residual = 1.197829677e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.002144501111, Final residual = 1.328159128e-07, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 2.019681796e-07, Final residual = 7.334321662e-09, No Iterations 336
+time step continuity errors : sum local = 1.692081775e-07, global = -1.343463735e-09, cumulative = -1.889187901e-05
+ExecutionTime = 3.86 s  ClockTime = 3 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.679006
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (5.690221639e-11 -1.357029418e-18 0.1006995582)
+
+Time = 35
+
+smoothSolver:  Solving for Ux, Initial residual = 0.002379155554, Final residual = 1.401772876e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02072745265, Final residual = 1.21135725e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.001154064248, Final residual = 7.147330316e-08, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.607304987e-07, Final residual = 5.483522012e-09, No Iterations 337
+time step continuity errors : sum local = 1.265104608e-07, global = -1.182078874e-09, cumulative = -1.889306109e-05
+ExecutionTime = 3.98 s  ClockTime = 6 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.694577
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (5.242435568e-11 -1.481254719e-18 0.1006994323)
+
+Time = 36
+
+smoothSolver:  Solving for Ux, Initial residual = 0.001938667697, Final residual = 1.129327704e-07, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02011316802, Final residual = 1.172686924e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.0002770679554, Final residual = 1.714953585e-08, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.197717015e-07, Final residual = 5.968589431e-09, No Iterations 337
+time step continuity errors : sum local = 1.377021801e-07, global = -1.341516684e-09, cumulative = -1.88944026e-05
+ExecutionTime = 4.09 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.707149
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (3.327773301e-11 -1.577369332e-18 0.1006995381)
+
+Time = 37
+
+smoothSolver:  Solving for Ux, Initial residual = 0.001356978043, Final residual = 7.658223971e-08, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02077095339, Final residual = 1.213321157e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.0002757717509, Final residual = 1.705093346e-08, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 8.932314365e-08, Final residual = 2.571402103e-09, No Iterations 338
+time step continuity errors : sum local = 5.932595535e-08, global = -5.576530012e-10, cumulative = -1.889496026e-05
+ExecutionTime = 4.21 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.714297
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.233851476e-11 -1.650961354e-18 0.1006997349)
+
+Time = 38
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0008222583619, Final residual = 4.541773056e-08, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.020489127, Final residual = 1.197602361e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.0004822163611, Final residual = 2.985719268e-08, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.510306718e-08, Final residual = 1.831788092e-09, No Iterations 338
+time step continuity errors : sum local = 4.226233858e-08, global = -4.324432822e-10, cumulative = -1.88953927e-05
+ExecutionTime = 4.33 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.716383
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.214899613e-12 -1.279075386e-18 0.1006999201)
+
+Time = 39
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0005834172119, Final residual = 3.311444575e-08, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02056369448, Final residual = 1.198729969e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.0004461616647, Final residual = 2.76254508e-08, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 4.673474128e-08, Final residual = 2.207298846e-09, No Iterations 334
+time step continuity errors : sum local = 5.092682252e-08, global = 4.436121348e-10, cumulative = -1.889494909e-05
+ExecutionTime = 4.44 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.715143
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.184373094e-11 -1.244225019e-18 0.100700043)
+
+Time = 40
+
+smoothSolver:  Solving for Ux, Initial residual = 0.00051306557, Final residual = 2.989259559e-08, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02022980554, Final residual = 1.182887495e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.0002911449777, Final residual = 1.802742161e-08, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 3.428858367e-08, Final residual = 1.452452206e-09, No Iterations 336
+time step continuity errors : sum local = 3.351034897e-08, global = 1.931624829e-10, cumulative = -1.889475592e-05
+ExecutionTime = 4.54 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.712514
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.339674882e-11 -1.219658561e-18 0.1007000952)
+
+Time = 41
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0004712745782, Final residual = 2.760836438e-08, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0200367379, Final residual = 1.171953389e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 0.000120066505, Final residual = 7.432661009e-09, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 2.654093625e-08, Final residual = 9.566316118e-10, No Iterations 337
+time step continuity errors : sum local = 2.207144704e-08, global = 2.055682287e-10, cumulative = -1.889455036e-05
+ExecutionTime = 4.65 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.709947
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.064148409e-11 -1.288024663e-18 0.1007000939)
+
+Time = 42
+
+smoothSolver:  Solving for Ux, Initial residual = 0.000354982794, Final residual = 2.042895689e-08, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02020164588, Final residual = 1.182485104e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 9.130150838e-06, Final residual = 5.548811678e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.925416504e-08, Final residual = 9.529543585e-10, No Iterations 337
+time step continuity errors : sum local = 2.198667626e-08, global = 2.155282543e-10, cumulative = -1.889433483e-05
+ExecutionTime = 4.76 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708195
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-5.952029273e-12 -1.342132443e-18 0.1007000647)
+
+Time = 43
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0002355781647, Final residual = 1.319221383e-08, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.01998324104, Final residual = 1.169142642e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 7.31962643e-05, Final residual = 4.529815824e-09, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.472209057e-08, Final residual = 3.833224026e-10, No Iterations 338
+time step continuity errors : sum local = 8.843461268e-09, global = 8.57070112e-11, cumulative = -1.889424912e-05
+ExecutionTime = 4.87 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.707411
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.607720895e-12 -1.29773604e-18 0.1007000295)
+
+Time = 44
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0001470625415, Final residual = 8.251978281e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02023696734, Final residual = 1.179675121e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 8.561109431e-05, Final residual = 5.302403094e-09, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.043097708e-08, Final residual = 5.153770696e-10, No Iterations 14
+time step continuity errors : sum local = 1.189034316e-08, global = 1.626275434e-09, cumulative = -1.889262285e-05
+ExecutionTime = 4.9 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.707407
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.055914536e-12 -1.261363131e-18 0.1007000022)
+
+Time = 45
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0001167303007, Final residual = 6.8031023e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02027222797, Final residual = 1.187657801e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 6.514668011e-05, Final residual = 4.034847008e-09, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 7.628894543e-09, Final residual = 3.706549094e-10, No Iterations 335
+time step continuity errors : sum local = 8.551991908e-09, global = -7.229876402e-11, cumulative = -1.889269514e-05
+ExecutionTime = 5.02 s  ClockTime = 7 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.707771
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (2.161788391e-12 -1.233255855e-18 0.1006999871)
+
+Time = 46
+
+smoothSolver:  Solving for Ux, Initial residual = 0.0001077914126, Final residual = 6.410643331e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02048989935, Final residual = 1.196432749e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.548646141e-05, Final residual = 2.197816106e-09, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 5.644178472e-09, Final residual = 1.49183696e-10, No Iterations 337
+time step continuity errors : sum local = 3.443363075e-09, global = -2.597738334e-11, cumulative = -1.889272112e-05
+ExecutionTime = 5.15 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.70824
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (2.192324898e-12 -1.296258594e-18 0.1006999829)
+
+Time = 47
+
+smoothSolver:  Solving for Ux, Initial residual = 8.691339971e-05, Final residual = 5.114708979e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02000549772, Final residual = 1.171047329e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 8.969248823e-06, Final residual = 5.534400742e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 4.319674896e-09, Final residual = 1.594712073e-10, No Iterations 337
+time step continuity errors : sum local = 3.679808709e-09, global = -3.551780901e-11, cumulative = -1.889275664e-05
+ExecutionTime = 5.32 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708622
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.555730101e-12 -1.260762423e-18 0.1006999859)
+
+Time = 48
+
+smoothSolver:  Solving for Ux, Initial residual = 5.959564835e-05, Final residual = 3.420209325e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0203300695, Final residual = 1.191824417e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 8.042405279e-06, Final residual = 4.970115051e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 3.230033404e-09, Final residual = 1.466781157e-10, No Iterations 337
+time step continuity errors : sum local = 3.385872145e-09, global = -3.428640681e-11, cumulative = -1.889279093e-05
+ExecutionTime = 5.43 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708842
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (6.857529524e-13 -1.23210026e-18 0.1006999918)
+
+Time = 49
+
+smoothSolver:  Solving for Ux, Initial residual = 3.846820157e-05, Final residual = 2.144509886e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02036909494, Final residual = 1.186629297e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.44818107e-05, Final residual = 8.962892606e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 2.332750794e-09, Final residual = 1.104944186e-10, No Iterations 337
+time step continuity errors : sum local = 2.551246385e-09, global = -2.81054139e-11, cumulative = -1.889281903e-05
+ExecutionTime = 5.55 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708908
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-7.519836614e-14 -1.211037257e-18 0.1006999974)
+
+Time = 50
+
+smoothSolver:  Solving for Ux, Initial residual = 2.794764544e-05, Final residual = 1.592800407e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02089675263, Final residual = 1.221683812e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.353307592e-05, Final residual = 8.378648936e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.660230789e-09, Final residual = 7.932874578e-11, No Iterations 334
+time step continuity errors : sum local = 1.831434692e-09, global = 5.815740877e-12, cumulative = -1.889281322e-05
+ExecutionTime = 5.67 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708873
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.928491396e-13 -1.366761548e-18 0.1007000012)
+
+Time = 51
+
+smoothSolver:  Solving for Ux, Initial residual = 2.352270683e-05, Final residual = 1.387304995e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02050806698, Final residual = 1.197096575e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 8.910159892e-06, Final residual = 5.516102483e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.240605954e-09, Final residual = 7.886649564e-11, No Iterations 335
+time step continuity errors : sum local = 1.821357537e-09, global = 1.561439457e-11, cumulative = -1.88927976e-05
+ExecutionTime = 5.8 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708794
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-5.597238628e-13 -1.402382229e-18 0.1007000028)
+
+Time = 52
+
+smoothSolver:  Solving for Ux, Initial residual = 2.067939604e-05, Final residual = 1.229245985e-09, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02055540119, Final residual = 1.201738409e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.739898322e-06, Final residual = 2.314514854e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 9.92487029e-10, Final residual = 5.449018446e-11, No Iterations 336
+time step continuity errors : sum local = 1.259761552e-09, global = 1.276489381e-11, cumulative = -1.889278484e-05
+ExecutionTime = 5.91 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708716
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.201595627e-13 -1.34290507e-18 0.1007000028)
+
+Time = 53
+
+smoothSolver:  Solving for Ux, Initial residual = 1.559013708e-05, Final residual = 9.067927425e-10, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0199498305, Final residual = 1.170390742e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.183875514e-07, Final residual = 1.294108963e-11, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 7.173011354e-10, Final residual = 5.27494029e-11, No Iterations 336
+time step continuity errors : sum local = 1.221318632e-09, global = 1.285087947e-11, cumulative = -1.889277199e-05
+ExecutionTime = 6.02 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708663
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.953069487e-13 -1.382150802e-18 0.100700002)
+
+Time = 54
+
+smoothSolver:  Solving for Ux, Initial residual = 1.058860474e-05, Final residual = 5.955036798e-10, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02021372217, Final residual = 1.178928531e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.179743145e-06, Final residual = 1.348172863e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 5.024411182e-10, Final residual = 8.334021987e-11, No Iterations 335
+time step continuity errors : sum local = 1.925333764e-09, global = 2.367336986e-11, cumulative = -1.889274831e-05
+ExecutionTime = 6.13 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708638
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (4.790048167e-14 -1.412188166e-18 0.1007000009)
+
+Time = 55
+
+smoothSolver:  Solving for Ux, Initial residual = 6.543686476e-06, Final residual = 3.64760034e-10, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.01991991262, Final residual = 1.167148385e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.58437473e-06, Final residual = 1.600042457e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 3.71824698e-10, Final residual = 8.418985707e-11, No Iterations 3
+time step continuity errors : sum local = 1.942482674e-09, global = 9.124953883e-11, cumulative = -1.889265706e-05
+ExecutionTime = 6.15 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708638
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (1.697071791e-13 -1.178782173e-18 0.1007000001)
+
+Time = 56
+
+smoothSolver:  Solving for Ux, Initial residual = 4.986631485e-06, Final residual = 2.883046213e-10, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02037045076, Final residual = 1.188511598e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.964021719e-06, Final residual = 1.216442867e-10, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 2.687150734e-10, Final residual = 9.193791977e-11, No Iterations 2
+time step continuity errors : sum local = 2.121313433e-09, global = -5.869276244e-10, cumulative = -1.889324399e-05
+ExecutionTime = 6.18 s  ClockTime = 8 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708638
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (2.447356846e-13 -1.167284699e-18 0.1006999995)
+
+Time = 57
+
+smoothSolver:  Solving for Ux, Initial residual = 4.198706415e-06, Final residual = 2.461479043e-10, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02045958296, Final residual = 1.197123182e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.491799045e-06, Final residual = 9.239464895e-11, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 2.004919352e-10, Final residual = 5.805214653e-11, No Iterations 332
+time step continuity errors : sum local = 1.342183043e-09, global = -8.114131997e-12, cumulative = -1.88932521e-05
+ExecutionTime = 6.29 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708658
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (2.090580093e-13 -1.330942015e-18 0.1006999993)
+
+Time = 58
+
+smoothSolver:  Solving for Ux, Initial residual = 4.421286001e-06, Final residual = 2.612281657e-10, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02049457122, Final residual = 1.200194109e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.830474398e-07, Final residual = 2.369707049e-11, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.529406548e-10, Final residual = 7.82212699e-11, No Iterations 332
+time step continuity errors : sum local = 1.805866526e-09, global = -2.568221349e-11, cumulative = -1.889327779e-05
+ExecutionTime = 6.4 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708674
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (9.639381249e-14 -1.288291781e-18 0.1006999994)
+
+Time = 59
+
+smoothSolver:  Solving for Ux, Initial residual = 3.965990173e-06, Final residual = 2.284345206e-10, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02020504422, Final residual = 1.180630394e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.288473965e-07, Final residual = 2.02974247e-11, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.438185119e-10, Final residual = 9.643270349e-11, No Iterations 1
+time step continuity errors : sum local = 2.224909907e-09, global = -5.536227447e-10, cumulative = -1.889383141e-05
+ExecutionTime = 6.43 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708674
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-2.767487513e-15 -1.425500648e-18 0.1006999995)
+
+Time = 60
+
+smoothSolver:  Solving for Ux, Initial residual = 2.480226609e-06, Final residual = 1.471471861e-10, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02044737455, Final residual = 1.192511259e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.49538973e-07, Final residual = 1.540726132e-11, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.125948167e-10, Final residual = 7.590168737e-11, No Iterations 332
+time step continuity errors : sum local = 1.752331298e-09, global = -2.771463275e-11, cumulative = -1.889385912e-05
+ExecutionTime = 6.55 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-1.163147996e-13 -1.191100951e-18 0.1006999997)
+
+Time = 61
+
+smoothSolver:  Solving for Ux, Initial residual = 2.229846546e-06, Final residual = 1.244138417e-10, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.02043536148, Final residual = 1.192244249e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.84430489e-07, Final residual = 2.999063119e-11, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 9.913589846e-11, Final residual = 9.913589846e-11, No Iterations 0
+time step continuity errors : sum local = 2.287261353e-09, global = -1.836790801e-10, cumulative = -1.88940428e-05
+ExecutionTime = 6.58 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-2.041547899e-13 -1.006995048e-18 0.1006999998)
+
+Time = 62
+
+smoothSolver:  Solving for Ux, Initial residual = 1.707325044e-06, Final residual = 9.529822828e-11, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.01557621752, Final residual = 9.048244304e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.678594804e-07, Final residual = 2.277327744e-11, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 1.061506992e-10, Final residual = 7.319100739e-11, No Iterations 1
+time step continuity errors : sum local = 1.688618185e-09, global = -5.38626697e-11, cumulative = -1.889409667e-05
+ExecutionTime = 6.63 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-2.689395542e-13 -1.208836376e-18 0.1006999999)
+
+Time = 63
+
+smoothSolver:  Solving for Ux, Initial residual = 1.416585916e-06, Final residual = 7.811134826e-11, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.01976853439, Final residual = 1.152147527e-06, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.794648061e-07, Final residual = 1.730079192e-11, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.415967803e-11, Final residual = 6.415967803e-11, No Iterations 0
+time step continuity errors : sum local = 1.480039428e-09, global = 3.585669109e-11, cumulative = -1.889406081e-05
+ExecutionTime = 6.68 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-3.184946216e-13 -1.366631659e-18 0.1007)
+
+Time = 64
+
+smoothSolver:  Solving for Ux, Initial residual = 1.084305115e-06, Final residual = 5.981984837e-11, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.01506451704, Final residual = 8.753300445e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.122162513e-07, Final residual = 1.313806879e-11, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.24136015e-11, Final residual = 6.24136015e-11, No Iterations 0
+time step continuity errors : sum local = 1.43982651e-09, global = 1.078641889e-10, cumulative = -1.889395294e-05
+ExecutionTime = 6.71 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-3.565035882e-13 -1.48769302e-18 0.1007000001)
+
+Time = 65
+
+smoothSolver:  Solving for Ux, Initial residual = 8.2998808e-07, Final residual = 4.581284032e-11, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.01150428517, Final residual = 6.658799888e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.611501593e-07, Final residual = 9.975502233e-12, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.210560711e-11, Final residual = 6.210560711e-11, No Iterations 0
+time step continuity errors : sum local = 1.432716881e-09, global = 1.625417968e-10, cumulative = -1.88937904e-05
+ExecutionTime = 6.75 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-3.856571178e-13 -1.580013096e-18 0.1007000001)
+
+Time = 66
+
+smoothSolver:  Solving for Ux, Initial residual = 6.353385906e-07, Final residual = 3.508633804e-11, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.008792144268, Final residual = 5.070503122e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.223724544e-07, Final residual = 7.574615139e-12, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.239713612e-11, Final residual = 6.239713612e-11, No Iterations 0
+time step continuity errors : sum local = 1.439467785e-09, global = 2.040603662e-10, cumulative = -1.889358634e-05
+ExecutionTime = 6.78 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.080187366e-13 -1.650538956e-18 0.1007000002)
+
+Time = 67
+
+smoothSolver:  Solving for Ux, Initial residual = 4.86351878e-07, Final residual = 2.687200816e-11, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.006722650611, Final residual = 3.864147583e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 9.292600146e-08, Final residual = 5.752103074e-12, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.306798825e-11, Final residual = 6.306798825e-11, No Iterations 0
+time step continuity errors : sum local = 1.455105651e-09, global = 2.355868563e-10, cumulative = -1.889335076e-05
+ExecutionTime = 6.8 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.251710336e-13 -1.704419298e-18 0.1007000002)
+
+Time = 68
+
+smoothSolver:  Solving for Ux, Initial residual = 3.723125925e-07, Final residual = 2.058138403e-11, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.005142033218, Final residual = 2.946692841e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 7.05653449e-08, Final residual = 4.367754908e-12, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.393737193e-11, Final residual = 6.393737193e-11, No Iterations 0
+time step continuity errors : sum local = 1.475152273e-09, global = 2.595260546e-10, cumulative = -1.889309123e-05
+ExecutionTime = 6.84 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.383277683e-13 -1.745914482e-18 0.1007000002)
+
+Time = 69
+
+smoothSolver:  Solving for Ux, Initial residual = 2.850213648e-07, Final residual = 1.576373118e-11, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.003933987032, Final residual = 2.248099329e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 5.358538196e-08, Final residual = 3.317175882e-12, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.479834075e-11, Final residual = 6.479834075e-11, No Iterations 0
+time step continuity errors : sum local = 1.494987105e-09, global = 2.777039806e-10, cumulative = -1.889281353e-05
+ExecutionTime = 6.86 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.484198514e-13 -1.777112884e-18 0.1007000003)
+
+Time = 70
+
+smoothSolver:  Solving for Ux, Initial residual = 2.182022197e-07, Final residual = 1.207401628e-11, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.003010289906, Final residual = 1.715831161e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.069132623e-08, Final residual = 2.51869178e-12, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.55652586e-11, Final residual = 6.55652586e-11, No Iterations 0
+time step continuity errors : sum local = 1.512641679e-09, global = 2.915071842e-10, cumulative = -1.889252202e-05
+ExecutionTime = 6.89 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.561612637e-13 -1.8011114e-18 0.1007000003)
+
+Time = 71
+
+smoothSolver:  Solving for Ux, Initial residual = 1.6705302e-07, Final residual = 9.248210445e-12, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.002303815008, Final residual = 1.310090176e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.089996556e-08, Final residual = 1.912890145e-12, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.62133566e-11, Final residual = 6.62133566e-11, No Iterations 0
+time step continuity errors : sum local = 1.52756912e-09, global = 3.019884786e-10, cumulative = -1.889222003e-05
+ExecutionTime = 6.92 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.620996194e-13 -1.819944474e-18 0.1007000003)
+
+Time = 72
+
+smoothSolver:  Solving for Ux, Initial residual = 1.278976966e-07, Final residual = 7.083947129e-12, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.001763363506, Final residual = 1.000586749e-07, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.346468835e-08, Final residual = 1.452292868e-12, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.67503027e-11, Final residual = 6.67503027e-11, No Iterations 0
+time step continuity errors : sum local = 1.539845596e-09, global = 3.099473763e-10, cumulative = -1.889191008e-05
+ExecutionTime = 6.95 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.666549376e-13 -1.833827242e-18 0.1007000003)
+
+Time = 73
+
+smoothSolver:  Solving for Ux, Initial residual = 9.792197327e-08, Final residual = 5.426285945e-12, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.001349833857, Final residual = 7.643949216e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.781854396e-08, Final residual = 1.102652449e-12, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.716797327e-11, Final residual = 6.716797327e-11, No Iterations 0
+time step continuity errors : sum local = 1.549594199e-09, global = 3.159908935e-10, cumulative = -1.889159409e-05
+ExecutionTime = 6.99 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.701493769e-13 -1.844264097e-18 0.1007000003)
+
+Time = 74
+
+smoothSolver:  Solving for Ux, Initial residual = 7.49735298e-08, Final residual = 4.15659431e-12, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.001033379144, Final residual = 5.840799184e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.353101319e-08, Final residual = 8.377371748e-13, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.749440045e-11, Final residual = 6.749440045e-11, No Iterations 0
+time step continuity errors : sum local = 1.557234699e-09, global = 3.205799916e-10, cumulative = -1.889127351e-05
+ExecutionTime = 7.02 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.728300449e-13 -1.852064775e-18 0.1007000003)
+
+Time = 75
+
+smoothSolver:  Solving for Ux, Initial residual = 5.74047557e-08, Final residual = 3.184092444e-12, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0007911522259, Final residual = 4.463898018e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.027516987e-08, Final residual = 6.364716173e-13, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.776065063e-11, Final residual = 6.776065063e-11, No Iterations 0
+time step continuity errors : sum local = 1.563210045e-09, global = 3.240646988e-10, cumulative = -1.889094945e-05
+ExecutionTime = 7.05 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.748864778e-13 -1.858691432e-18 0.1007000003)
+
+Time = 76
+
+smoothSolver:  Solving for Ux, Initial residual = 4.395414346e-08, Final residual = 2.439176698e-12, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.000605724103, Final residual = 3.412187203e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 7.80276106e-09, Final residual = 4.826901608e-13, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.795607159e-11, Final residual = 6.795607159e-11, No Iterations 0
+time step continuity errors : sum local = 1.567791982e-09, global = 3.267108026e-10, cumulative = -1.889062274e-05
+ExecutionTime = 7.07 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.764640641e-13 -1.863416155e-18 0.1007000003)
+
+Time = 77
+
+smoothSolver:  Solving for Ux, Initial residual = 3.365608326e-08, Final residual = 1.868574467e-12, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.000463781739, Final residual = 2.60882082e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 5.925272459e-09, Final residual = 3.667737923e-13, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.811753937e-11, Final residual = 6.811753937e-11, No Iterations 0
+time step continuity errors : sum local = 1.57131625e-09, global = 3.287201215e-10, cumulative = -1.889029402e-05
+ExecutionTime = 7.1 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.776743206e-13 -1.867024795e-18 0.1007000003)
+
+Time = 78
+
+smoothSolver:  Solving for Ux, Initial residual = 2.577146295e-08, Final residual = 1.431459629e-12, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0003551115194, Final residual = 1.994863872e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.499549198e-09, Final residual = 2.784353989e-13, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.823013687e-11, Final residual = 6.823013687e-11, No Iterations 0
+time step continuity errors : sum local = 1.573989471e-09, global = 3.302458838e-10, cumulative = -1.888996377e-05
+ExecutionTime = 7.14 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.786027896e-13 -1.869784595e-18 0.1007000003)
+
+Time = 79
+
+smoothSolver:  Solving for Ux, Initial residual = 1.973446086e-08, Final residual = 1.096648518e-12, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0002719190412, Final residual = 1.525620771e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.416884975e-09, Final residual = 2.11442132e-13, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.831993188e-11, Final residual = 6.831993188e-11, No Iterations 0
+time step continuity errors : sum local = 1.576135869e-09, global = 3.314044624e-10, cumulative = -1.888963237e-05
+ExecutionTime = 7.16 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.793150914e-13 -1.871556458e-18 0.1007000003)
+
+Time = 80
+
+smoothSolver:  Solving for Ux, Initial residual = 1.511201459e-08, Final residual = 8.401471666e-13, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0002082243914, Final residual = 1.166918572e-08, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.594730396e-09, Final residual = 1.603160793e-13, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.838734975e-11, Final residual = 6.838734975e-11, No Iterations 0
+time step continuity errors : sum local = 1.57773534e-09, global = 3.322842501e-10, cumulative = -1.888930008e-05
+ExecutionTime = 7.19 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.798615606e-13 -1.873239773e-18 0.1007000003)
+
+Time = 81
+
+smoothSolver:  Solving for Ux, Initial residual = 1.157260288e-08, Final residual = 6.436747287e-13, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0001594586863, Final residual = 8.926430563e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.970401567e-09, Final residual = 1.219872287e-13, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.843570981e-11, Final residual = 6.843570981e-11, No Iterations 0
+time step continuity errors : sum local = 1.578894843e-09, global = 3.329522992e-10, cumulative = -1.888896713e-05
+ExecutionTime = 7.21 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.802808102e-13 -1.874864855e-18 0.1007000003)
+
+Time = 82
+
+smoothSolver:  Solving for Ux, Initial residual = 8.862381685e-09, Final residual = 4.931454912e-13, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 0.0001221135057, Final residual = 6.829052683e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.496297549e-09, Final residual = 9.289044338e-14, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.848289771e-11, Final residual = 6.848289771e-11, No Iterations 0
+time step continuity errors : sum local = 1.579840881e-09, global = 3.334595738e-10, cumulative = -1.888863367e-05
+ExecutionTime = 7.24 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.806024636e-13 -1.875268012e-18 0.1007000003)
+
+Time = 83
+
+smoothSolver:  Solving for Ux, Initial residual = 6.787035788e-09, Final residual = 3.778108494e-13, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 9.352664041e-05, Final residual = 5.225501527e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.136270767e-09, Final residual = 7.052408708e-14, No Iterations 1
+DICPCG:  Solving for p, Initial residual = 6.851248746e-11, Final residual = 6.851248746e-11, No Iterations 0
+time step continuity errors : sum local = 1.58054892e-09, global = 3.338447991e-10, cumulative = -1.888829982e-05
+ExecutionTime = 7.27 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.808492423e-13 -1.875741181e-18 0.1007000003)
+
+Time = 84
+
+smoothSolver:  Solving for Ux, Initial residual = 5.197813562e-09, Final residual = 2.894722369e-13, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 7.163753141e-05, Final residual = 3.998681538e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 8.628716348e-10, Final residual = 8.628716348e-10, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.852886203e-11, Final residual = 6.852886203e-11, No Iterations 0
+time step continuity errors : sum local = 1.581044494e-09, global = 3.341328846e-10, cumulative = -1.888796569e-05
+ExecutionTime = 7.29 s  ClockTime = 9 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.810385789e-13 -1.876771466e-18 0.1007000003)
+
+Time = 85
+
+smoothSolver:  Solving for Ux, Initial residual = 3.980792385e-09, Final residual = 2.217948251e-13, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 5.487249593e-05, Final residual = 3.060307968e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 6.584851678e-10, Final residual = 6.584851678e-10, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.854666337e-11, Final residual = 6.854666337e-11, No Iterations 0
+time step continuity errors : sum local = 1.581418241e-09, global = 3.343526869e-10, cumulative = -1.888763134e-05
+ExecutionTime = 7.32 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.811838442e-13 -1.877058859e-18 0.1007000003)
+
+Time = 86
+
+smoothSolver:  Solving for Ux, Initial residual = 3.048816417e-09, Final residual = 1.699476565e-13, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 4.203642776e-05, Final residual = 2.342517092e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 5.025119653e-10, Final residual = 5.025119653e-10, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.856998839e-11, Final residual = 6.856998839e-11, No Iterations 0
+time step continuity errors : sum local = 1.581773068e-09, global = 3.345203991e-10, cumulative = -1.888729682e-05
+ExecutionTime = 7.35 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.812952988e-13 -1.87761246e-18 0.1007000003)
+
+Time = 87
+
+smoothSolver:  Solving for Ux, Initial residual = 2.335088578e-09, Final residual = 1.302124934e-13, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 3.220947649e-05, Final residual = 1.793441197e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.834846263e-10, Final residual = 3.834846263e-10, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.857196697e-11, Final residual = 6.857196697e-11, No Iterations 0
+time step continuity errors : sum local = 1.582014466e-09, global = 3.346483702e-10, cumulative = -1.888696217e-05
+ExecutionTime = 7.38 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.81380814e-13 -1.87803289e-18 0.1007000003)
+
+Time = 88
+
+smoothSolver:  Solving for Ux, Initial residual = 1.788486162e-09, Final residual = 9.97858254e-14, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 2.467385156e-05, Final residual = 1.373068417e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.926499931e-10, Final residual = 2.926499931e-10, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.858300524e-11, Final residual = 6.858300524e-11, No Iterations 0
+time step continuity errors : sum local = 1.582197116e-09, global = 3.34746007e-10, cumulative = -1.888662742e-05
+ExecutionTime = 7.41 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.814464266e-13 -1.878186199e-18 0.1007000003)
+
+Time = 89
+
+smoothSolver:  Solving for Ux, Initial residual = 1.369860243e-09, Final residual = 7.645250723e-14, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 1.891575037e-05, Final residual = 1.051712494e-09, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.233323663e-10, Final residual = 2.233323663e-10, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.858113788e-11, Final residual = 6.858113788e-11, No Iterations 0
+time step continuity errors : sum local = 1.582302376e-09, global = 3.348205094e-10, cumulative = -1.88862926e-05
+ExecutionTime = 7.44 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.8149677e-13 -1.877968943e-18 0.1007000003)
+
+Time = 90
+
+smoothSolver:  Solving for Ux, Initial residual = 1.049240861e-09, Final residual = 5.858247208e-14, No Iterations 1
+smoothSolver:  Solving for Uy, Initial residual = 1.449968814e-05, Final residual = 8.056388597e-10, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.704334657e-10, Final residual = 1.704334657e-10, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.859569899e-11, Final residual = 6.859569899e-11, No Iterations 0
+time step continuity errors : sum local = 1.582436369e-09, global = 3.348773523e-10, cumulative = -1.888595773e-05
+ExecutionTime = 7.47 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.815353978e-13 -1.878139989e-18 0.1007000003)
+
+Time = 91
+
+smoothSolver:  Solving for Ux, Initial residual = 8.036801407e-10, Final residual = 8.036801407e-10, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.112403215e-05, Final residual = 6.176275867e-10, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.300637064e-10, Final residual = 1.300637064e-10, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.85924247e-11, Final residual = 6.85924247e-11, No Iterations 0
+time step continuity errors : sum local = 1.582516353e-09, global = 3.349207145e-10, cumulative = -1.888562281e-05
+ExecutionTime = 7.5 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.815646235e-13 -1.877932428e-18 0.1007000003)
+
+Time = 92
+
+smoothSolver:  Solving for Ux, Initial residual = 6.180879982e-10, Final residual = 6.180879982e-10, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 8.541279098e-06, Final residual = 4.737778202e-10, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 9.925729017e-11, Final residual = 9.925729017e-11, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.859553764e-11, Final residual = 6.859553764e-11, No Iterations 0
+time step continuity errors : sum local = 1.58255553e-09, global = 3.349538084e-10, cumulative = -1.888528785e-05
+ExecutionTime = 7.53 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.815871424e-13 -1.878277024e-18 0.1007000003)
+
+Time = 93
+
+smoothSolver:  Solving for Ux, Initial residual = 4.75371605e-10, Final residual = 4.75371605e-10, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 6.556425504e-06, Final residual = 3.632419279e-10, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 7.574725428e-11, Final residual = 7.574725428e-11, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860195153e-11, Final residual = 6.860195153e-11, No Iterations 0
+time step continuity errors : sum local = 1.582601812e-09, global = 3.349790519e-10, cumulative = -1.888495287e-05
+ExecutionTime = 7.57 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.81604494e-13 -1.878375351e-18 0.1007000003)
+
+Time = 94
+
+smoothSolver:  Solving for Ux, Initial residual = 3.656166163e-10, Final residual = 3.656166163e-10, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 5.041091119e-06, Final residual = 2.789482765e-10, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 5.780614997e-11, Final residual = 5.780614997e-11, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.859890246e-11, Final residual = 6.859890246e-11, No Iterations 0
+time step continuity errors : sum local = 1.582641515e-09, global = 3.349983033e-10, cumulative = -1.888461787e-05
+ExecutionTime = 7.61 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816178649e-13 -1.877945586e-18 0.1007000003)
+
+Time = 95
+
+smoothSolver:  Solving for Ux, Initial residual = 2.812139526e-10, Final residual = 2.812139526e-10, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 3.883233796e-06, Final residual = 2.14437601e-10, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.411419e-11, Final residual = 4.411419e-11, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860234314e-11, Final residual = 6.860234314e-11, No Iterations 0
+time step continuity errors : sum local = 1.582627078e-09, global = 3.350130217e-10, cumulative = -1.888428286e-05
+ExecutionTime = 7.64 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816281685e-13 -1.878285968e-18 0.1007000003)
+
+Time = 96
+
+smoothSolver:  Solving for Ux, Initial residual = 2.162999607e-10, Final residual = 2.162999607e-10, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.984227193e-06, Final residual = 1.646814203e-10, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.366582274e-11, Final residual = 3.366582274e-11, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860357601e-11, Final residual = 6.860357601e-11, No Iterations 0
+time step continuity errors : sum local = 1.582725305e-09, global = 3.350242393e-10, cumulative = -1.888394784e-05
+ExecutionTime = 7.67 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816361087e-13 -1.878381143e-18 0.1007000003)
+
+Time = 97
+
+smoothSolver:  Solving for Ux, Initial residual = 1.663764357e-10, Final residual = 1.663764357e-10, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.315752457e-06, Final residual = 1.276385365e-10, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.569224193e-11, Final residual = 2.569224193e-11, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860889008e-11, Final residual = 6.860889008e-11, No Iterations 0
+time step continuity errors : sum local = 1.582717503e-09, global = 3.35032784e-10, cumulative = -1.88836128e-05
+ExecutionTime = 7.7 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816422262e-13 -1.877946201e-18 0.1007000003)
+
+Time = 98
+
+smoothSolver:  Solving for Ux, Initial residual = 1.279769351e-10, Final residual = 1.279769351e-10, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.806413347e-06, Final residual = 9.915500924e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.960734372e-11, Final residual = 1.960734372e-11, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.86084221e-11, Final residual = 6.86084221e-11, No Iterations 0
+time step continuity errors : sum local = 1.582731593e-09, global = 3.350393069e-10, cumulative = -1.888327777e-05
+ExecutionTime = 7.73 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816469417e-13 -1.877952806e-18 0.1007000003)
+
+Time = 99
+
+smoothSolver:  Solving for Ux, Initial residual = 9.844392259e-11, Final residual = 9.844392259e-11, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.388838697e-06, Final residual = 7.623462212e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.496329591e-11, Final residual = 1.496329591e-11, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860079123e-11, Final residual = 6.860079123e-11, No Iterations 0
+time step continuity errors : sum local = 1.582691344e-09, global = 3.350443022e-10, cumulative = -1.888294272e-05
+ExecutionTime = 7.76 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816505752e-13 -1.87778501e-18 0.1007000003)
+
+Time = 100
+
+smoothSolver:  Solving for Ux, Initial residual = 7.572710816e-11, Final residual = 7.572710816e-11, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.088779833e-06, Final residual = 5.967277294e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.141949159e-11, Final residual = 1.141949159e-11, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.86000566e-11, Final residual = 6.86000566e-11, No Iterations 0
+time step continuity errors : sum local = 1.582749765e-09, global = 3.350480987e-10, cumulative = -1.888260767e-05
+ExecutionTime = 7.84 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816533747e-13 -1.877994536e-18 0.1007000003)
+
+Time = 101
+
+smoothSolver:  Solving for Ux, Initial residual = 5.825433339e-11, Final residual = 5.825433339e-11, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 8.568338991e-07, Final residual = 4.683297414e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 8.714404218e-12, Final residual = 8.714404218e-12, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.85987077e-11, Final residual = 6.85987077e-11, No Iterations 0
+time step continuity errors : sum local = 1.582691207e-09, global = 3.350510063e-10, cumulative = -1.888227262e-05
+ExecutionTime = 7.87 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816555318e-13 -1.877650826e-18 0.1007000003)
+
+Time = 102
+
+smoothSolver:  Solving for Ux, Initial residual = 4.481415358e-11, Final residual = 4.481415358e-11, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 7.257734862e-07, Final residual = 3.948067837e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 6.651593062e-12, Final residual = 6.651593062e-12, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860465762e-11, Final residual = 6.860465762e-11, No Iterations 0
+time step continuity errors : sum local = 1.582750556e-09, global = 3.350532127e-10, cumulative = -1.888193757e-05
+ExecutionTime = 7.91 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.81657194e-13 -1.877722154e-18 0.1007000003)
+
+Time = 103
+
+smoothSolver:  Solving for Ux, Initial residual = 3.447527325e-11, Final residual = 3.447527325e-11, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 5.815016021e-07, Final residual = 3.157178385e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 5.076891975e-12, Final residual = 5.076891975e-12, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860683211e-11, Final residual = 6.860683211e-11, No Iterations 0
+time step continuity errors : sum local = 1.582776183e-09, global = 3.350549151e-10, cumulative = -1.888160251e-05
+ExecutionTime = 7.94 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816584767e-13 -1.878118291e-18 0.1007000003)
+
+Time = 104
+
+smoothSolver:  Solving for Ux, Initial residual = 2.652252206e-11, Final residual = 2.652252206e-11, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 5.102549006e-07, Final residual = 2.77006388e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.874222162e-12, Final residual = 3.874222162e-12, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860321598e-11, Final residual = 6.860321598e-11, No Iterations 0
+time step continuity errors : sum local = 1.58272839e-09, global = 3.350561869e-10, cumulative = -1.888126746e-05
+ExecutionTime = 7.97 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816594653e-13 -1.878418894e-18 0.1007000003)
+
+Time = 105
+
+smoothSolver:  Solving for Ux, Initial residual = 2.040454323e-11, Final residual = 2.040454323e-11, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 3.949413056e-07, Final residual = 2.139945645e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.957673134e-12, Final residual = 2.957673134e-12, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860599371e-11, Final residual = 6.860599371e-11, No Iterations 0
+time step continuity errors : sum local = 1.582771802e-09, global = 3.350571966e-10, cumulative = -1.88809324e-05
+ExecutionTime = 8 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816602265e-13 -1.878483829e-18 0.1007000003)
+
+Time = 106
+
+smoothSolver:  Solving for Ux, Initial residual = 1.570105864e-11, Final residual = 1.570105864e-11, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 3.348893098e-07, Final residual = 1.817652634e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.256451082e-12, Final residual = 2.256451082e-12, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860332503e-11, Final residual = 6.860332503e-11, No Iterations 0
+time step continuity errors : sum local = 1.582765319e-09, global = 3.350579307e-10, cumulative = -1.888059734e-05
+ExecutionTime = 8.04 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816608122e-13 -1.878533346e-18 0.1007000003)
+
+Time = 107
+
+smoothSolver:  Solving for Ux, Initial residual = 1.20791731e-11, Final residual = 1.20791731e-11, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 3.4687036e-07, Final residual = 1.894323437e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.722676848e-12, Final residual = 1.722676848e-12, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.85970467e-11, Final residual = 6.85970467e-11, No Iterations 0
+time step continuity errors : sum local = 1.582744017e-09, global = 3.350585087e-10, cumulative = -1.888026228e-05
+ExecutionTime = 8.06 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816612648e-13 -1.878565204e-18 0.1007000003)
+
+Time = 108
+
+smoothSolver:  Solving for Ux, Initial residual = 9.293768849e-12, Final residual = 9.293768849e-12, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.723860308e-07, Final residual = 1.484833527e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.31515943e-12, Final residual = 1.31515943e-12, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.859911487e-11, Final residual = 6.859911487e-11, No Iterations 0
+time step continuity errors : sum local = 1.582722914e-09, global = 3.350589401e-10, cumulative = -1.887992723e-05
+ExecutionTime = 8.09 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816616131e-13 -1.878596794e-18 0.1007000003)
+
+Time = 109
+
+smoothSolver:  Solving for Ux, Initial residual = 7.152761551e-12, Final residual = 7.152761551e-12, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.899633262e-07, Final residual = 1.596544515e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.004140294e-12, Final residual = 1.004140294e-12, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.859958177e-11, Final residual = 6.859958177e-11, No Iterations 0
+time step continuity errors : sum local = 1.582750649e-09, global = 3.350592824e-10, cumulative = -1.887959217e-05
+ExecutionTime = 8.12 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816618813e-13 -1.87844554e-18 0.1007000003)
+
+Time = 110
+
+smoothSolver:  Solving for Ux, Initial residual = 5.504515676e-12, Final residual = 5.504515676e-12, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.377817933e-07, Final residual = 1.305622798e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 7.662813659e-13, Final residual = 7.662813659e-13, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860299599e-11, Final residual = 6.860299599e-11, No Iterations 0
+time step continuity errors : sum local = 1.582727232e-09, global = 3.350595188e-10, cumulative = -1.887925711e-05
+ExecutionTime = 8.15 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816620883e-13 -1.877994839e-18 0.1007000003)
+
+Time = 111
+
+smoothSolver:  Solving for Ux, Initial residual = 4.236952714e-12, Final residual = 4.236952714e-12, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.176523791e-07, Final residual = 1.199344967e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 5.851694524e-13, Final residual = 5.851694524e-13, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860115667e-11, Final residual = 6.860115667e-11, No Iterations 0
+time step continuity errors : sum local = 1.582706996e-09, global = 3.350597126e-10, cumulative = -1.887892205e-05
+ExecutionTime = 8.18 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816622483e-13 -1.878156742e-18 0.1007000003)
+
+Time = 112
+
+smoothSolver:  Solving for Ux, Initial residual = 3.262836255e-12, Final residual = 3.262836255e-12, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.672263539e-07, Final residual = 1.492533958e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.472611136e-13, Final residual = 4.472611136e-13, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860327274e-11, Final residual = 6.860327274e-11, No Iterations 0
+time step continuity errors : sum local = 1.582695539e-09, global = 3.350598697e-10, cumulative = -1.887858699e-05
+ExecutionTime = 8.21 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816623718e-13 -1.878785128e-18 0.1007000003)
+
+Time = 113
+
+smoothSolver:  Solving for Ux, Initial residual = 2.510783589e-12, Final residual = 2.510783589e-12, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.232049569e-07, Final residual = 1.244213107e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 3.417467079e-13, Final residual = 3.417467079e-13, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860419494e-11, Final residual = 6.860419494e-11, No Iterations 0
+time step continuity errors : sum local = 1.582710588e-09, global = 3.350599815e-10, cumulative = -1.887825193e-05
+ExecutionTime = 8.24 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816624669e-13 -1.878425268e-18 0.1007000003)
+
+Time = 114
+
+smoothSolver:  Solving for Ux, Initial residual = 1.933930963e-12, Final residual = 1.933930963e-12, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.427674221e-07, Final residual = 1.35849627e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 2.609473537e-13, Final residual = 2.609473537e-13, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860200193e-11, Final residual = 6.860200193e-11, No Iterations 0
+time step continuity errors : sum local = 1.582708213e-09, global = 3.350600667e-10, cumulative = -1.887791687e-05
+ExecutionTime = 8.27 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816625402e-13 -1.878484108e-18 0.1007000003)
+
+Time = 115
+
+smoothSolver:  Solving for Ux, Initial residual = 1.491988369e-12, Final residual = 1.491988369e-12, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.342116991e-07, Final residual = 1.319578973e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.98931682e-13, Final residual = 1.98931682e-13, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860295784e-11, Final residual = 6.860295784e-11, No Iterations 0
+time step continuity errors : sum local = 1.582733753e-09, global = 3.350601333e-10, cumulative = -1.887758181e-05
+ExecutionTime = 8.32 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816625964e-13 -1.878705137e-18 0.1007000003)
+
+Time = 116
+
+smoothSolver:  Solving for Ux, Initial residual = 1.152411479e-12, Final residual = 1.152411479e-12, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.122616861e-07, Final residual = 1.191152473e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.528206476e-13, Final residual = 1.528206476e-13, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860291461e-11, Final residual = 6.860291461e-11, No Iterations 0
+time step continuity errors : sum local = 1.582716328e-09, global = 3.350601792e-10, cumulative = -1.887724675e-05
+ExecutionTime = 8.36 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816626405e-13 -1.878702131e-18 0.1007000003)
+
+Time = 117
+
+smoothSolver:  Solving for Ux, Initial residual = 8.925153956e-13, Final residual = 8.925153956e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.119599381e-07, Final residual = 1.201214316e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 1.169658409e-13, Final residual = 1.169658409e-13, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860310699e-11, Final residual = 6.860310699e-11, No Iterations 0
+time step continuity errors : sum local = 1.5827191e-09, global = 3.350602172e-10, cumulative = -1.887691169e-05
+ExecutionTime = 8.39 s  ClockTime = 10 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816626738e-13 -1.878530543e-18 0.1007000003)
+
+Time = 118
+
+smoothSolver:  Solving for Ux, Initial residual = 6.949955284e-13, Final residual = 6.949955284e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.05121981e-07, Final residual = 1.161648719e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 9.205292026e-14, Final residual = 9.205292026e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860053163e-11, Final residual = 6.860053163e-11, No Iterations 0
+time step continuity errors : sum local = 1.582721922e-09, global = 3.350602473e-10, cumulative = -1.887657663e-05
+ExecutionTime = 8.43 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627002e-13 -1.8782268e-18 0.1007000003)
+
+Time = 119
+
+smoothSolver:  Solving for Ux, Initial residual = 5.414902705e-13, Final residual = 5.414902705e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.990347899e-07, Final residual = 1.126269123e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 7.415773665e-14, Final residual = 7.415773665e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860410465e-11, Final residual = 6.860410465e-11, No Iterations 0
+time step continuity errors : sum local = 1.582752915e-09, global = 3.35060264e-10, cumulative = -1.887624157e-05
+ExecutionTime = 8.46 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627196e-13 -1.877994315e-18 0.1007000003)
+
+Time = 120
+
+smoothSolver:  Solving for Ux, Initial residual = 4.28164683e-13, Final residual = 4.28164683e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.862198124e-07, Final residual = 1.056243576e-11, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 6.140772332e-14, Final residual = 6.140772332e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.8602297e-11, Final residual = 6.8602297e-11, No Iterations 0
+time step continuity errors : sum local = 1.582740468e-09, global = 3.350602725e-10, cumulative = -1.887590651e-05
+ExecutionTime = 8.49 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627349e-13 -1.877819413e-18 0.1007000003)
+
+Time = 121
+
+smoothSolver:  Solving for Ux, Initial residual = 3.420898054e-13, Final residual = 3.420898054e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.698543993e-07, Final residual = 9.636321798e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 5.3548794e-14, Final residual = 5.3548794e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860388306e-11, Final residual = 6.860388306e-11, No Iterations 0
+time step continuity errors : sum local = 1.582752691e-09, global = 3.350602844e-10, cumulative = -1.887557145e-05
+ExecutionTime = 8.52 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627463e-13 -1.877687732e-18 0.1007000003)
+
+Time = 122
+
+smoothSolver:  Solving for Ux, Initial residual = 2.751679601e-13, Final residual = 2.751679601e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.508024742e-07, Final residual = 8.576355414e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.836320091e-14, Final residual = 4.836320091e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860404284e-11, Final residual = 6.860404284e-11, No Iterations 0
+time step continuity errors : sum local = 1.582744565e-09, global = 3.350602847e-10, cumulative = -1.887523638e-05
+ExecutionTime = 8.56 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627556e-13 -1.877754735e-18 0.1007000003)
+
+Time = 123
+
+smoothSolver:  Solving for Ux, Initial residual = 2.213520731e-13, Final residual = 2.213520731e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.264167975e-07, Final residual = 7.179007381e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.629815728e-14, Final residual = 4.629815728e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860371211e-11, Final residual = 6.860371211e-11, No Iterations 0
+time step continuity errors : sum local = 1.582762193e-09, global = 3.350602859e-10, cumulative = -1.887490132e-05
+ExecutionTime = 8.58 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627628e-13 -1.877805384e-18 0.1007000003)
+
+Time = 124
+
+smoothSolver:  Solving for Ux, Initial residual = 1.778767075e-13, Final residual = 1.778767075e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.051447779e-07, Final residual = 5.95192915e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.533083972e-14, Final residual = 4.533083972e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860316641e-11, Final residual = 6.860316641e-11, No Iterations 0
+time step continuity errors : sum local = 1.582745527e-09, global = 3.35060286e-10, cumulative = -1.887456626e-05
+ExecutionTime = 8.62 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627684e-13 -1.877843858e-18 0.1007000003)
+
+Time = 125
+
+smoothSolver:  Solving for Ux, Initial residual = 1.417614825e-13, Final residual = 1.417614825e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 8.499178822e-08, Final residual = 4.80445549e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.510795972e-14, Final residual = 4.510795972e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.86034456e-11, Final residual = 6.86034456e-11, No Iterations 0
+time step continuity errors : sum local = 1.582751631e-09, global = 3.350602895e-10, cumulative = -1.88742312e-05
+ExecutionTime = 8.64 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627726e-13 -1.877873081e-18 0.1007000003)
+
+Time = 126
+
+smoothSolver:  Solving for Ux, Initial residual = 1.127696731e-13, Final residual = 1.127696731e-13, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 6.623465623e-08, Final residual = 3.73945691e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.496600183e-14, Final residual = 4.496600183e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860341574e-11, Final residual = 6.860341574e-11, No Iterations 0
+time step continuity errors : sum local = 1.582749099e-09, global = 3.350602902e-10, cumulative = -1.887389614e-05
+ExecutionTime = 8.67 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627759e-13 -1.877895273e-18 0.1007000003)
+
+Time = 127
+
+smoothSolver:  Solving for Ux, Initial residual = 8.920346715e-14, Final residual = 8.920346715e-14, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 5.237318224e-08, Final residual = 2.942823301e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.508256639e-14, Final residual = 4.508256639e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860402664e-11, Final residual = 6.860402664e-11, No Iterations 0
+time step continuity errors : sum local = 1.582758258e-09, global = 3.350602925e-10, cumulative = -1.887356108e-05
+ExecutionTime = 8.7 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627785e-13 -1.877912125e-18 0.1007000003)
+
+Time = 128
+
+smoothSolver:  Solving for Ux, Initial residual = 7.084734117e-14, Final residual = 7.084734117e-14, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 4.132411786e-08, Final residual = 2.319819065e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.504233479e-14, Final residual = 4.504233479e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860324774e-11, Final residual = 6.860324774e-11, No Iterations 0
+time step continuity errors : sum local = 1.582752214e-09, global = 3.350602908e-10, cumulative = -1.887322602e-05
+ExecutionTime = 8.72 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627805e-13 -1.87792492e-18 0.1007000003)
+
+Time = 129
+
+smoothSolver:  Solving for Ux, Initial residual = 5.66517245e-14, Final residual = 5.66517245e-14, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 3.217718114e-08, Final residual = 1.806501419e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.507835966e-14, Final residual = 4.507835966e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860245229e-11, Final residual = 6.860245229e-11, No Iterations 0
+time step continuity errors : sum local = 1.58275292e-09, global = 3.350602924e-10, cumulative = -1.887289096e-05
+ExecutionTime = 8.75 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.81662782e-13 -1.877934633e-18 0.1007000003)
+
+Time = 130
+
+smoothSolver:  Solving for Ux, Initial residual = 4.629368095e-14, Final residual = 4.629368095e-14, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.521899834e-08, Final residual = 1.413434773e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.497839255e-14, Final residual = 4.497839255e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860435733e-11, Final residual = 6.860435733e-11, No Iterations 0
+time step continuity errors : sum local = 1.582743422e-09, global = 3.350602914e-10, cumulative = -1.88725559e-05
+ExecutionTime = 8.77 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627832e-13 -1.877942005e-18 0.1007000003)
+
+Time = 131
+
+smoothSolver:  Solving for Ux, Initial residual = 3.790458719e-14, Final residual = 3.790458719e-14, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 2.007115463e-08, Final residual = 1.126952719e-12, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.512746363e-14, Final residual = 4.512746363e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860375911e-11, Final residual = 6.860375911e-11, No Iterations 0
+time step continuity errors : sum local = 1.582759899e-09, global = 3.350602935e-10, cumulative = -1.887222084e-05
+ExecutionTime = 8.8 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627841e-13 -1.8779476e-18 0.1007000003)
+
+Time = 132
+
+smoothSolver:  Solving for Ux, Initial residual = 3.172213421e-14, Final residual = 3.172213421e-14, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.637409451e-08, Final residual = 9.222137652e-13, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.496340131e-14, Final residual = 4.496340131e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860240068e-11, Final residual = 6.860240068e-11, No Iterations 0
+time step continuity errors : sum local = 1.582752711e-09, global = 3.350602915e-10, cumulative = -1.887188578e-05
+ExecutionTime = 8.83 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627848e-13 -1.877951846e-18 0.1007000003)
+
+Time = 133
+
+smoothSolver:  Solving for Ux, Initial residual = 2.713461998e-14, Final residual = 2.713461998e-14, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.291313345e-08, Final residual = 7.272752349e-13, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.507614157e-14, Final residual = 4.507614157e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860420777e-11, Final residual = 6.860420777e-11, No Iterations 0
+time step continuity errors : sum local = 1.582750989e-09, global = 3.350602939e-10, cumulative = -1.887155072e-05
+ExecutionTime = 8.86 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627854e-13 -1.877955067e-18 0.1007000003)
+
+Time = 134
+
+smoothSolver:  Solving for Ux, Initial residual = 2.398400134e-14, Final residual = 2.398400134e-14, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 1.053425608e-08, Final residual = 5.943834222e-13, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.50042448e-14, Final residual = 4.50042448e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860399003e-11, Final residual = 6.860399003e-11, No Iterations 0
+time step continuity errors : sum local = 1.582748312e-09, global = 3.350602921e-10, cumulative = -1.887121566e-05
+ExecutionTime = 8.89 s  ClockTime = 11 s
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627858e-13 -1.87795751e-18 0.1007000003)
+
+Time = 135
+
+smoothSolver:  Solving for Ux, Initial residual = 2.12486759e-14, Final residual = 2.12486759e-14, No Iterations 0
+smoothSolver:  Solving for Uy, Initial residual = 8.640427218e-09, Final residual = 4.904958264e-13, No Iterations 1
+smoothSolver:  Solving for Uz, Initial residual = 4.507415294e-14, Final residual = 4.507415294e-14, No Iterations 0
+DICPCG:  Solving for p, Initial residual = 6.860326063e-11, Final residual = 6.860326063e-11, No Iterations 0
+time step continuity errors : sum local = 1.582760024e-09, global = 3.350602942e-10, cumulative = -1.88708806e-05
+ExecutionTime = 8.91 s  ClockTime = 11 s
+
+
+SIMPLE solution converged in 135 iterations
+
+surfaceFieldValue inletAverage write:
+    areaAverage(inlet) of p = 1462.708681
+    areaAverage(inlet) of U = (0 0 0.1007)
+
+surfaceFieldValue outletAverage write:
+    areaAverage(outlet) of p = 0
+    areaAverage(outlet) of U = (-4.816627861e-13 -1.877959363e-18 0.1007000003)
+
+End
+

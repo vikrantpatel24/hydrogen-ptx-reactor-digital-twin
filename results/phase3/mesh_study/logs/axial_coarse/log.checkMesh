@@ -1,0 +1,123 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -allGeometry -allTopology
+Date   : Dec 25 2026
+Time   : 21:58:00
+Host   : VikrantPatel
+PID    : 2414
+I/O    : uncollated
+Case   : /home/vikrant24/OpenFOAM/hydrogen-ptx-reactor/phase3/04_mesh_study/axial_coarse
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Check mesh...
+    Enabling all (cell, face, edge, point) topology checks.
+    Enabling all geometry checks.
+
+Time = 0
+
+Mesh stats 
+    points:           9266
+    internal points:  0
+    edges:            22785
+    internal edges:   4256
+    internal edges using one boundary point:   0
+    internal edges using two boundary points:  4256
+    faces:            18020
+    internal faces:   8755
+    cells:            4500
+    faces per cell:   5.95
+    boundary patches: 6
+    point zones:      0
+    face zones:       0
+    cell zones:       1
+
+Overall number of cells of each type:
+    hexahedra:     4275
+    prisms:        225
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+  <<Writing 4 cells with two non-boundary faces to set twoInternalFacesCells
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    inlet               20       41       ok (non-closed singly connected)   (0 -0.00087238775 0) (0.01998096443 0.00087238775 0)
+    outlet              20       41       ok (non-closed singly connected)   (0 -0.00087238775 0.9) (0.01998096443 0.00087238775 0.9)
+    reactorWall         225      452      ok (non-closed singly connected)   (0.01998096443 -0.00087238775 0) (0.01998096443 0.00087238775 0.9)
+    wedgeMinus          4500     4746     ok (non-closed singly connected)   (0 -0.00087238775 0) (0.01998096443 0 0.9)
+    wedgePlus           4500     4746     ok (non-closed singly connected)   (0 0 0) (0.01998096443 0.00087238775 0.9)
+    axis                0        0        ok (empty)                        
+    ".*"                9265     9266     ok (closed singly connected)       (0 -0.00087238775 0) (0.01998096443 0.00087238775 0.9)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    packedBed           4500         9266         1.568803374e-05 (0 -0.00087238775 0) (0.01998096443 0.00087238775 0.9)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (0 -0.00087238775 0) (0.01998096443 0.00087238775 0.9)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 0 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Wedge wedgeMinus with angle 2.500000008 degrees
+    Wedge wedgePlus with angle 2.500000008 degrees
+    All edges aligned with or perpendicular to non-empty directions.
+    Boundary openness (8.338446916e-15 5.167448828e-14 1.613660714e-19) OK.
+    Max cell openness = 2.119599758e-16 OK.
+    Max aspect ratio = 8.007621482 OK.
+    Minimum face area = 4.35778715e-08. Maximum face area = 6.979102e-06.  Face area magnitudes OK.
+    Min volume = 1.74311486e-10. Max volume = 6.798147945e-09.  Total volume = 1.568803374e-05.  Cell volumes OK.
+    Mesh non-orthogonality Max: 0 average: 0
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 0.3307964654 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 8.7238775e-05 0.004 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0.01948034104 average: 0.2041489337
+    Cell determinant check OK.
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.375 average: 0.4911784129
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.3333333333 average: 0.9239459801
+    Face volume ratio check OK.
+
+Mesh OK.
+
+End
+
