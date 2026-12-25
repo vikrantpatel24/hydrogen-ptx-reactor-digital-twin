@@ -1,76 +1,197 @@
+# Hydrogen Power-to-X Reactor Digital Twin
 
-## Phase 1 – One-Dimensional Reactor Modelling
+**Catalytic CO₂ methanation | Packed-bed reactor modelling | Python and OpenFOAM**
 
-**Status:** Implemented and numerically verified.
+A research-oriented computational engineering project developing a multi-fidelity model of a wall-cooled catalytic fixed-bed reactor for hydrogen-based Power-to-X.
 
-The Python model simulates catalytic CO2 methanation
-in a wall-cooled fixed-bed reactor using published
-reaction kinetics and experimental operating conditions.
+The project progresses from reduced-order reactive models to porous-media CFD, using published experimental data, conservation checks, mesh refinement and cross-code verification. Aspen Plus process integration and digital twin functionality are planned future stages.
 
-### Implemented Features
+**Current status:** Phases 1–4 completed; reactive OpenFOAM development (Phase 5) is next. The reactor is not yet a fully experimentally validated digital twin.
 
-- Reactor geometry and catalyst-bed properties
-- Reversible Arrhenius reaction kinetics
-- Coupled species and energy balances
-- Wall heat transfer
-- Ergun pressure-drop sensitivity
-- Isothermal and non-isothermal simulations
-- Numerical conservation and convergence tests
-- Preliminary experimental comparison
+## Project at a glance
 
-### Numerical Results
+| Parameter | Value |
+|---|---:|
+| Reaction | CO₂ + 4H₂ ⇌ CH₄ + 2H₂O |
+| Reactor | Wall-cooled catalytic fixed bed |
+| Model bed length | 0.900 m |
+| Internal diameter | 0.040 m |
+| Catalyst particle diameter | 2.6 mm |
+| Assumed bed porosity | 0.40 |
+| Catalyst bulk density | 650 kg/m³ |
+| Benchmark inlet and coolant temperature | 172 °C |
+| Benchmark pressure | 1 bar |
+| Feed composition (mole basis) | 3% CO₂, 97% H₂ |
+| Reference volumetric flow rates | 150 and 300 L/h |
 
-| Parameter | 300 L/h | 150 L/h |
+The benchmark is based on the laboratory reactor and operating conditions described by Martinez Molina, Kern and Jess (2016). Phase 4 uses a separate synthetic, non-reacting cooling benchmark with a 465.15 K inlet and 445.15 K coolant.
+
+![Predicted axisymmetric reactive temperature fields from the Phase 2 Python model](results/phase2/temperature_contours_2d.png)
+
+*Phase 2: predicted temperature fields at 300 and 150 L/h. The axisymmetric half-domain is mirrored for visualization; the axes are not to geometric scale.*
+
+## Development roadmap
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1 | One-dimensional Python reactor: kinetics, species and energy balances | Completed — numerical verification |
+| 2 | Two-dimensional axial–radial Python reactor and preliminary experimental comparison | Completed — numerical verification |
+| 3 | OpenFOAM isothermal porous flow and Ergun pressure-drop verification | Completed |
+| 4 | OpenFOAM non-reacting thermal transport and Python cross-verification | Completed |
+| 5 | Reactive, non-isothermal OpenFOAM species and heat transport | Next |
+| 6 | Higher-fidelity reactive model, mesh sensitivity and experimental validation | Planned |
+| 7 | Aspen Plus process simulation and energy integration | Planned |
+| 8 | Integrated digital twin prototype and operating-condition predictions | Planned |
+
+## Phase 1 — One-dimensional reactor modelling
+
+A steady-state Python model implements reversible Arrhenius kinetics, coupled molar species and energy balances, wall heat transfer, and Ergun pressure-drop estimates. Numerical tests cover atomic, mass and energy conservation and refinement.
+
+- [Methodology](documentation/phase1_methodology.md)
+- [300 L/h reactor profiles](results/phase1/300Lh_wall_cooled.png)
+- [150 L/h reactor profiles](results/phase1/150Lh_wall_cooled.png)
+- [Conversion comparison](results/phase1/experimental_conversion_comparison.png)
+- [Temperature comparison](results/phase1/centerline_temperature_comparison.png)
+
+## Phase 2 — Two-dimensional axisymmetric reactor modelling
+
+The reduced-order model divides the cross-section into concentric annular control volumes with effective radial heat transfer and adaptive implicit axial integration. It incorporates reversible methanation kinetics and predicts axial and radial temperature and concentration profiles.
+
+### Preliminary experimental comparison
+
+| Result | 300 L/h | 150 L/h |
 |---|---:|---:|
-| Predicted CO2 conversion | 100% | 100% |
-| Experimental conversion | 90% | 100% |
-| Published 2D conversion | 94% | 100% |
-| Maximum bed-mean temperature | 177.85 °C | 177.85 °C |
-| Hotspot position | 0.102 m | 0.050 m |
-| Estimated pressure drop | 125.77 Pa | 60.66 Pa |
+| Experimental CO₂ conversion | 90.00% | 100.00% |
+| Published 2D model conversion | 94.00% | 100.00% |
+| Python 1D conversion | 100.00% | 100.00% |
+| Python 2D conversion | 99.66% | 100.00% |
+| Python 2D centerline temperature RMSE | 6.621 K | 5.698 K |
+| Python 2D predicted peak centerline temperature | 183.384 °C | 183.384 °C |
+| Python 2D predicted hotspot position | 0.124 m | 0.062 m |
 
-### Reactor Profiles
+At 300 L/h, the 1D and 2D models overpredict conversion by 10.00 and 9.66 percentage points, respectively. The 2D model also underpredicts experimental centerline temperatures. Experimental temperatures were estimated from published figures, and the 1D bed-mean temperature is not directly equivalent to a centerline measurement.
 
-![300 L/h Reactor Results](results/phase1/300Lh_wall_cooled.png)
+The selected 20-cell radial grid differs from the finest tested 80-cell reference by approximately 0.01125 K in the centerline temperature profile at 300 L/h. Axial integration and physical parameter sensitivities are also analysed.
 
-![150 L/h Reactor Results](results/phase1/150Lh_wall_cooled.png)
+![Preliminary experimental centerline temperature comparison](results/phase2/centerline_validation_2d.png)
 
-### Experimental Comparison
+- [Methodology and numerical sensitivity studies](documentation/phase2_methodology.md)
+- [CO₂ concentration contours](results/phase2/CO2_concentration_contours_2d.png)
+- [Conversion comparison](results/phase2/conversion_validation_2d.png)
+- [Parameter sensitivity](results/phase2/parameter_sensitivity_2d.png)
 
-![Conversion Comparison](results/phase1/experimental_conversion_comparison.png)
+## Phase 3 — Isothermal porous-bed CFD in OpenFOAM
 
-![Temperature Comparison](results/phase1/centerline_temperature_comparison.png)
+A 5° axisymmetric wedge represents the homogeneous catalyst bed. Steady incompressible flow is solved using `simpleFoam` with a Darcy–Forchheimer momentum source derived from the Ergun equation.
 
-### Verification and Limitations
+The baseline mesh contains 20 radial × 450 axial × 1 circumferential cells (9,000 cells). Mesh topology and geometry checks pass; the maximum non-orthogonality is 0° and maximum skewness is approximately 0.331.
 
-All model tests passed, including atomic conservation,
-mass conservation, energy conservation and numerical
-refinement.
+### Pressure-drop verification
 
-The 1D model overpredicts CO2 conversion by 10 percentage
-points at 300 L/h. Experimental temperature points are
-approximate, and the predicted bed-average temperatures
-are not directly equivalent to centerline measurements.
+| Reference flow rate | Superficial velocity | Ergun | CFD | Relative error |
+|---|---:|---:|---:|---:|
+| 150 L/h | 0.05035 m/s | 63.4902 Pa | 63.4560 Pa | 0.0539% |
+| 300 L/h | 0.10070 m/s | 129.5289 Pa | 129.4588 Pa | 0.0541% |
 
-Full experimental validation remains incomplete.
+Six mesh configurations were investigated, from 4,500 to 36,000 cells. For the 300 L/h case, the baseline pressure drop differs from the finest tested mesh by 0.02718%.
 
-Detailed methodology:
-[Phase 1 Methodology](documentation/phase1_methodology.md)
+**This is numerical verification of the porous-resistance implementation against Ergun, not independent experimental validation of reactive flow.**
 
-### Reproducing the Results
+- [CFD methodology](documentation/phase3_isothermal_methodology.md)
+- [Pressure distribution — 300 L/h](results/phase3/paraview/300Lh_pressure_distribution.png)
+- [Mesh sensitivity dataset](results/phase3/mesh_study/openfoam_mesh_sensitivity.csv)
 
-Install dependencies:
+## Phase 4 — Non-reacting thermal transport in OpenFOAM
 
-    python -m pip install -r requirements.txt
+The porous-flow solution is extended to thermal convection and conduction using `scalarTransportFoam`, constant properties and a mixed (Robin) wall-cooling boundary condition. The converged velocity and pressure-corrected volumetric face flux are transferred from Phase 3.
 
-Execute the model tests:
+An initial temperature overshoot and undershoot were eliminated by transferring the original pressure-corrected face flux. All six thermal mesh configurations subsequently satisfied temperature boundedness within numerical tolerance.
 
-    python src/reactor_model/test_model.py
+An independently assembled sparse Python finite-volume solver uses the same CFD mesh geometry, conservative face fluxes and isotropic thermal diffusion for like-for-like verification.
 
-Run the complete simulation:
+### Key numerical results
 
-    python src/reactor_model/main.py
+| Verification metric | Result |
+|---|---:|
+| Mean bed temperature (OpenFOAM) | 445.636492 K |
+| Mean outlet temperature (OpenFOAM) | 445.150000 K |
+| Baseline steady energy imbalance | 2.50 × 10⁻⁶ % |
+| Baseline wall heat transfer deviation from finest tested mesh | 0.64626% |
+| Baseline mean bed-temperature excess deviation from finest tested mesh | 0.86722% |
+| Python–OpenFOAM volume-weighted temperature RMSE | 6.38 × 10⁻⁸ K |
+| Maximum absolute Python–OpenFOAM cell-temperature difference | 5.42 × 10⁻⁷ K |
+| Relative Python–OpenFOAM wall heat transfer error | 0.00000202% |
 
-### Next Phase
+![OpenFOAM and independently assembled Python thermal solutions, including the radial-only comparison](results/phase4/thermal_reference_comparison.png)
 
-Two-dimensional axial-radial reactor modelling in Python.
+*The OpenFOAM and isotropic Python profiles overlap. The radial-only case neglects axial diffusion and is shown to quantify a modelling assumption, not as the like-for-like reference.*
+
+For this synthetic benchmark, axial conduction supplies approximately 24.08% of the total inlet heat input. Including axial diffusion increases wall heat removal by approximately 31.72% relative to the radial-only case. Reported heat rates refer to the 5° wedge.
+
+- [Thermal methodology](documentation/phase4_thermal_methodology.md)
+- [Thermal mesh sensitivity dataset](results/phase4/thermal_mesh_study_summary.csv)
+- [Python–OpenFOAM comparison data](results/phase4/thermal_reference_summary.csv)
+- [Axial temperature profiles](results/phase4/thermal_axial_comparison.csv)
+
+## Software and numerical methods
+
+- **Python:** NumPy, SciPy, Matplotlib, sparse linear algebra, implicit ODE integration and finite-volume discretization.
+- **OpenFOAM v2312 / WSL2:** axisymmetric wedge meshing, porous momentum sources, pressure–velocity coupling and passive thermal transport.
+- **ParaView:** CFD visualization and axial profile extraction.
+- **Git:** version-controlled case dictionaries, verification scripts, documentation and results.
+- **Aspen Plus:** planned for process-level modelling and heat integration; not yet implemented.
+
+## Repository structure
+
+```text
+documentation/            Phase-specific methodology and limitations
+src/reactor_model/        Python reactor models and verification scripts
+data/experimental/       Approximate literature benchmark measurements
+openfoam/phase3/          Isothermal porous-flow case configurations
+openfoam/phase4/          Non-reacting thermal case configurations and scripts
+results/phase1/           One-dimensional model results
+results/phase2/           Two-dimensional results and sensitivity analysis
+results/phase3/           Porous-flow verification and ParaView outputs
+results/phase4/           Thermal verification, datasets and plots
+```
+
+## Reproducing the results
+
+From the repository root, activate a compatible Python environment and install the project dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+python src/reactor_model/test_model.py
+python src/reactor_model/main.py
+```
+
+Follow the [Phase 2 methodology](documentation/phase2_methodology.md) for the radial and axial sensitivity studies and experimental comparison.
+
+To reproduce the isothermal CFD flow, run the following from the relevant OpenFOAM Phase 3 case directory with OpenFOAM v2312 initialized:
+
+```bash
+blockMesh
+topoSet
+checkMesh -allGeometry -allTopology
+simpleFoam
+```
+
+The [Phase 4 methodology](documentation/phase4_thermal_methodology.md) describes the thermal case setup and required transfer of the corresponding mesh, converged velocity and conservative face flux from Phase 3. Generated CFD mesh and complete solution folders are not tracked.
+
+The independent thermal Python verification can be reproduced without running OpenFOAM because its cell and face input datasets are included in the repository:
+
+```bash
+python src/reactor_model/openfoam_thermal_verification.py
+```
+
+## Limitations and next steps
+
+The completed work establishes numerical consistency under the selected modelling assumptions. The homogeneous porous representation, constant gas properties, simplified wall heat transfer, approximate experimental temperature data and limited operating range still restrict predictive accuracy.
+
+Reactive OpenFOAM species transport, methanation source terms, exothermic heat release, variable-property coupling, reactive mesh refinement and experimental validation remain future work. The current thermal mesh study establishes integral accuracy for the non-reacting benchmark, not mesh independence of reactive hotspots.
+
+Aspen Plus integration and online or dynamic digital twin functionality are planned; they are not yet present.
+
+## Benchmark reference
+
+Martinez Molina, M., Kern, C., and Jess, A. (2016). Laboratory investigation of catalytic CO₂ methanation in wall-cooled fixed-bed reactors. The exact benchmark conditions, assumptions and source details are discussed in the [Phase 2 methodology](documentation/phase2_methodology.md).
