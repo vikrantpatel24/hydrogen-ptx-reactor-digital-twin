@@ -1,0 +1,55 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application         scalarTransportFoam;
+
+startFrom           startTime;
+startTime           0;
+
+stopAt              endTime;
+endTime             20;
+
+deltaT              0.1;
+
+writeControl        timeStep;
+writeInterval       50;
+
+purgeWrite          0;
+writeFormat         ascii;
+writePrecision      12;
+writeCompression    off;
+
+runTimeModifiable   true;
+
+functions
+{
+    outletSpecies
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        regionType      patch;
+        name            outlet;
+        operation       areaAverage;
+        fields          (T);
+        writeFields     false;
+        writeControl    writeTime;
+        log             true;
+    }
+
+    bedSpecies
+    {
+        type            volFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        regionType      all;
+        operation       volAverage;
+        fields          (T);
+        writeFields     false;
+        writeControl    writeTime;
+        log             true;
+    }
+}

@@ -1,0 +1,26 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object T;
+}
+
+dimensions [0 0 0 1 0 0 0];
+internalField uniform 445.15;
+boundaryField
+{
+    inlet { type fixedValue; value uniform 445.15; }
+    outlet { type zeroGradient; }
+    reactorWall
+    {
+        type mixed;
+        refValue uniform 445.15;
+        refGradient uniform 0;
+        valueFraction uniform 0.226003282254998;
+        value uniform 445.15;
+    }
+    wedgeMinus { type wedge; }
+    wedgePlus { type wedge; }
+    axis { type empty; }
+}

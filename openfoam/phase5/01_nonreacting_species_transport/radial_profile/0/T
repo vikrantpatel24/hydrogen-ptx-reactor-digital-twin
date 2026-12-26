@@ -1,0 +1,68 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0.403055711706;
+
+boundaryField
+{
+    inlet
+    {
+        type    fixedValue;
+        value nonuniform List<scalar>
+        20
+        (
+            0.502805711706
+            0.501805711706
+            0.499805711707
+            0.496805711707
+            0.492805711705
+            0.487805711705
+            0.481805711708
+            0.474805711708
+            0.466805711704
+            0.457805711704
+            0.447805711687
+            0.436805711675
+            0.424805711691
+            0.411805711710
+            0.397805711732
+            0.382805711757
+            0.366805711700
+            0.349805711641
+            0.331805711665
+            0.312805711692
+        );
+    }
+
+    outlet
+    {
+        type    zeroGradient;
+    }
+
+    reactorWall
+    {
+        type    zeroGradient;
+    }
+
+    wedgeMinus
+    {
+        type    wedge;
+    }
+
+    wedgePlus
+    {
+        type    wedge;
+    }
+
+    axis
+    {
+        type    empty;
+    }
+}

@@ -1,0 +1,19 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volScalarField;
+    object Qdot;
+}
+
+dimensions [1 -1 -3 0 0 0 0];
+internalField uniform 0;
+boundaryField
+{
+    inlet { type zeroGradient; }
+    outlet { type zeroGradient; }
+    reactorWall { type zeroGradient; }
+    wedgeMinus { type wedge; }
+    wedgePlus { type wedge; }
+    axis { type empty; }
+}

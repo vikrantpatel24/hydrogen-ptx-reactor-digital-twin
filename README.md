@@ -6,7 +6,7 @@ A research-oriented computational engineering project developing a multi-fidelit
 
 The project progresses from reduced-order reactive models to porous-media CFD, using published experimental data, conservation checks, mesh refinement and cross-code verification. Aspen Plus process integration and digital twin functionality are planned future stages.
 
-**Current status:** Phases 1–4 completed; reactive OpenFOAM development (Phase 5) is next. The reactor is not yet a fully experimentally validated digital twin.
+**Current status:** Phases 1–5 completed (numerical verification); Phase 6 — reactive model refinement and physical validation — is next. The reactor is not yet a fully experimentally validated digital twin.
 
 ## Project at a glance
 
@@ -38,8 +38,8 @@ The benchmark is based on the laboratory reactor and operating conditions descri
 | 2 | Two-dimensional axial–radial Python reactor and preliminary experimental comparison | Completed — numerical verification |
 | 3 | OpenFOAM isothermal porous flow and Ergun pressure-drop verification | Completed |
 | 4 | OpenFOAM non-reacting thermal transport and Python cross-verification | Completed |
-| 5 | Reactive, non-isothermal OpenFOAM species and heat transport | Next |
-| 6 | Higher-fidelity reactive model, mesh sensitivity and experimental validation | Planned |
+| 5 | Reactive, non-isothermal OpenFOAM species and heat transport | Completed — numerical verification |
+| 6 | Higher-fidelity reactive model, mesh sensitivity and experimental validation | Next |
 | 7 | Aspen Plus process simulation and energy integration | Planned |
 | 8 | Integrated digital twin prototype and operating-condition predictions | Planned |
 
@@ -133,10 +133,47 @@ For this synthetic benchmark, axial conduction supplies approximately 24.08% of 
 - [Python–OpenFOAM comparison data](results/phase4/thermal_reference_summary.csv)
 - [Axial temperature profiles](results/phase4/thermal_axial_comparison.csv)
 
+## Phase 5 — Coupled, wall-cooled reactive CFD in OpenFOAM
+
+Two custom OpenFOAM solvers implement the isothermal reactive CO₂ benchmark and coupled non-isothermal methanation. The workflow adds passive species transport, reversible reaction kinetics, an exothermic source, thermal feedback and conservation checks in stages.
+
+The 300 L/h calculations use the verified 9,000-cell wedge, frozen pressure-corrected face fluxes and constant transport properties. CO₂ and temperature are solved; H₂, CH₄ and H₂O are reconstructed from a single-reaction stoichiometric closure with common diffusivity.
+
+### Coupled reactive numerical results
+
+| Metric | No species diffusion | D = 5 × 10⁻⁵ m²/s |
+|---|---:|---:|
+| Predicted CO₂ conversion | 99.63515% | ≈100% |
+| Maximum cell temperature | 456.28970 K | 456.33701 K |
+| Axial hotspot location | 0.133 m | 0.135 m |
+| Volume-averaged bed temperature | 448.82745 K | 448.99109 K |
+| Reaction heat (5° wedge) | 0.2339014 W | 0.2350322 W |
+| Wall heat removal (5° wedge) | 0.2324103 W | 0.2337872 W |
+| CO₂ balance error | 9.31 × 10⁻⁷ % | 8.44 × 10⁻⁷ % |
+| Energy balance error | 5.01 × 10⁻⁷ % | 5.03 × 10⁻⁷ % |
+| Independent Python FV temperature RMSE | 9.64 × 10⁻⁸ K | 1.45 × 10⁻⁷ K |
+
+The cumulative conservation audit also passes mass, carbon, hydrogen and oxygen balance checks. Reconstructed species are a consequence of the common-diffusivity stoichiometric closure; the audit does not independently verify four species transport equations.
+
+![OpenFOAM coupled reactive temperature and conversion profiles](results/phase5/reactive_postprocessing/temperature_conversion.png)
+
+![Comparison of reactive temperature fields at 300 L/h](results/phase5/reactive_postprocessing/temperature_fields.png)
+
+*The cell fields use a shared color scale and an exaggerated radial aspect ratio. Hotspots are hottest cell centers, not interpolated centerline maxima.*
+
+The approximately 100% prediction is rounded and sensitive to kinetic regularization near CO₂ depletion. The earlier experimental benchmark at 300 L/h reports approximately 90% conversion, so this is not physical validation or a demonstrated real-reactor efficiency.
+
+- [Reactive methodology and detailed verification](documentation/phase5_reactive_methodology.md)
+- [Coupled numerical summary](results/phase5/reactive_postprocessing/coupled_summary.csv)
+- [Species and elemental conservation data](results/phase5/reactive_postprocessing/conservation_summary.csv)
+- [Species profiles](results/phase5/reactive_postprocessing/species_profiles.png)
+- [Heat-generation fields](results/phase5/reactive_postprocessing/heat_release_fields.png)
+- [Thermal energy balance](results/phase5/reactive_postprocessing/heat_balance.png)
+
 ## Software and numerical methods
 
 - **Python:** NumPy, SciPy, Matplotlib, sparse linear algebra, implicit ODE integration and finite-volume discretization.
-- **OpenFOAM v2312 / WSL2:** axisymmetric wedge meshing, porous momentum sources, pressure–velocity coupling and passive thermal transport.
+- **OpenFOAM v2312 / WSL2:** axisymmetric wedge meshing, porous momentum sources, pressure–velocity coupling, scalar transport and custom C++ reactive solvers.
 - **ParaView:** CFD visualization and axial profile extraction.
 - **Git:** version-controlled case dictionaries, verification scripts, documentation and results.
 - **Aspen Plus:** planned for process-level modelling and heat integration; not yet implemented.
@@ -149,10 +186,12 @@ src/reactor_model/        Python reactor models and verification scripts
 data/experimental/       Approximate literature benchmark measurements
 openfoam/phase3/          Isothermal porous-flow case configurations
 openfoam/phase4/          Non-reacting thermal case configurations and scripts
+openfoam/phase5/          Custom reactive solvers, verification and preserved case data
 results/phase1/           One-dimensional model results
 results/phase2/           Two-dimensional results and sensitivity analysis
 results/phase3/           Porous-flow verification and ParaView outputs
 results/phase4/           Thermal verification, datasets and plots
+results/phase5/           Reactive verification, conservation and field plots
 ```
 
 ## Reproducing the results
@@ -176,7 +215,7 @@ checkMesh -allGeometry -allTopology
 simpleFoam
 ```
 
-The [Phase 4 methodology](documentation/phase4_thermal_methodology.md) describes the thermal case setup and required transfer of the corresponding mesh, converged velocity and conservative face flux from Phase 3. Generated CFD mesh and complete solution folders are not tracked.
+The [Phase 4 methodology](documentation/phase4_thermal_methodology.md) describes the thermal case setup and required transfer of the corresponding mesh, converged velocity and conservative face flux from Phase 3. The Phase 3–4 archives omit generated CFD meshes and complete solution folders; selected Phase 5 mesh and solution fields are preserved for verification.
 
 The independent thermal Python verification can be reproduced without running OpenFOAM because its cell and face input datasets are included in the repository:
 
@@ -184,11 +223,17 @@ The independent thermal Python verification can be reproduced without running Op
 python src/reactor_model/openfoam_thermal_verification.py
 ```
 
+For Phase 5, use the [reactive methodology](documentation/phase5_reactive_methodology.md) and the detailed run instructions in the archived coupled case. To regenerate the final figures from the saved CSV data:
+
+```bash
+python src/reactor_model/run_phase5_6.py --plot-only results/phase5/reactive_postprocessing
+```
+
 ## Limitations and next steps
 
 The completed work establishes numerical consistency under the selected modelling assumptions. The homogeneous porous representation, constant gas properties, simplified wall heat transfer, approximate experimental temperature data and limited operating range still restrict predictive accuracy.
 
-Reactive OpenFOAM species transport, methanation source terms, exothermic heat release, variable-property coupling, reactive mesh refinement and experimental validation remain future work. The current thermal mesh study establishes integral accuracy for the non-reacting benchmark, not mesh independence of reactive hotspots.
+Reactive transport and thermal coupling are implemented for the simplified benchmark. Improved variable-property and hydrodynamic coupling, physical transport closure, reactive mesh refinement and experimental validation remain future work. The current thermal mesh study establishes integral accuracy for the non-reacting benchmark, not mesh independence of reactive hotspots. Pseudo-time convergence is not a validation of physical reactor dynamics.
 
 Aspen Plus integration and online or dynamic digital twin functionality are planned; they are not yet present.
 

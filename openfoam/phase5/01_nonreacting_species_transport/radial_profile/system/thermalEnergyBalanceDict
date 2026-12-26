@@ -1,0 +1,118 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermalEnergyBalanceDict;
+}
+
+functions
+{
+    thermalEnergyBalance
+    {
+        type coded;
+        libs ("libutilityFunctionObjects.so");
+
+        name thermalEnergyBalanceCalc;
+
+        codeInclude
+        #{
+            #include "fvCFD.H"
+        #};
+
+        codeOptions
+        #{
+            -I$(LIB_SRC)/finiteVolume/lnInclude -I$(LIB_SRC)/meshTools/lnInclude
+        #};
+
+        codeLibs
+        #{
+            -lfiniteVolume
+            -lmeshTools
+        #};
+
+        codeWrite
+        #{
+            const fvMesh& m = mesh();
+
+            const volScalarField& T =
+                m.lookupObject<volScalarField>("T");
+
+            const surfaceScalarField& phi =
+                m.lookupObject<surfaceScalarField>("phi");
+
+            // Constant gas and thermal properties
+
+            const scalar rho = 0.08850659;
+            const scalar cp = 8380.0;
+            const scalar k = 0.27;
+            const scalar Tref = 445.15;
+
+            // Surface-normal temperature gradient
+
+            const tmp<surfaceScalarField> tGrad =
+                fvc::snGrad(T);
+
+            const surfaceScalarField& gradT = tGrad();
+
+            scalar totalNet = 0.0;
+            scalar sumAbs = 0.0;
+
+            Info << nl
+                 << "THERMAL ENERGY BALANCE" << nl
+                 << "Positive heat flux = outward" << nl;
+
+            forAll(m.boundary(), patchi)
+            {
+                const scalarField& Tp =
+                    T.boundaryField()[patchi];
+
+                if (Tp.size() == 0)
+                {
+                    continue;
+                }
+
+                const scalarField& flux =
+                    phi.boundaryField()[patchi];
+
+                const scalarField& area =
+                    m.magSf().boundaryField()[patchi];
+
+                const scalarField& dTdn =
+                    gradT.boundaryField()[patchi];
+
+                // Convective heat flow [W]
+
+                scalar Qconv =
+                    rho*cp*gSum(flux*(Tp - Tref));
+
+                // Conductive heat flow [W]
+
+                scalar Qcond =
+                    -k*gSum(area*dTdn);
+
+                scalar Qnet = Qconv + Qcond;
+
+                totalNet += Qnet;
+                sumAbs += mag(Qnet);
+
+                Info << nl
+                     << "Patch: "
+                     << m.boundary()[patchi].name() << nl
+                     << "Convection [W]: " << Qconv << nl
+                     << "Conduction [W]: " << Qcond << nl
+                     << "Net heat flow [W]: " << Qnet << nl;
+            }
+
+            scalar imbalance =
+                100.0*mag(totalNet)
+                /max(0.5*sumAbs, scalar(SMALL));
+
+            Info << nl
+                 << "Energy residual [W]: "
+                 << totalNet << nl
+                 << "Energy imbalance [%]: "
+                 << imbalance << nl;
+        #};
+    }
+}
