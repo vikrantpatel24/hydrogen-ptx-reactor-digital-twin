@@ -1,8 +1,8 @@
-# Phase 2 — Axisymmetric Fixed-Bed Reactor Model
+# Phase 2 - Axisymmetric Fixed-Bed Reactor Model
 
 ## 1. Objective
 
-Extend the steady-state one-dimensional CO₂ methanation model to a two-dimensional axisymmetric (axial–radial) model.
+Extend the steady-state one-dimensional CO₂ methanation model to a two-dimensional axisymmetric (axial-radial) model.
 
 The objectives are:
 
@@ -58,7 +58,7 @@ The Sabatier reaction is represented by:
 \mathrm{CO_2 + 4H_2 \rightleftharpoons CH_4 + 2H_2O}
 ```
 
-The reversible kinetic expression uses the published Arrhenius parameters, reaction orders and equilibrium correlation (Equations 14–19).
+The reversible kinetic expression uses the published Arrhenius parameters, reaction orders and equilibrium correlation (Equations 14-19).
 
 A concentration floor is implemented to regularize the fractional-power rate expression near CO₂ depletion.
 
@@ -424,8 +424,8 @@ Martinez Molina, M., Kern, C., and Jess, A. (2016).
 
 *Catalytic Hydrogenation of Carbon Dioxide to Methane in Wall-Cooled Fixed-Bed Reactors.*
 
-Chemical Engineering & Technology, 39(12), 2404–2415.
+Chemical Engineering & Technology, 39(12), 2404-2415.
 
 DOI: https://doi.org/10.1002/ceat.201500614
 
-Benchmark: Table 1, Figure 4, Sections 3 and 4.1–4.4.
+Benchmark: Table 1, Figure 4, Sections 3 and 4.1-4.4.

@@ -1,4 +1,4 @@
-Source: Martinez Molina, Kern and Jess (2016), Chemical Engineering & Technology 39, 2404–2415, DOI 10.1002/ceat.201500614, Figure 4a,c.
+Source: Martinez Molina, Kern and Jess (2016), Chemical Engineering & Technology 39, 2404-2415, DOI 10.1002/ceat.201500614, Figure 4a,c.
 The existing experimental CSV contains eight visually estimated points at each flow, not raw measurements.
 OpenFOAM innermost cell values are linearly interpolated in z and compared to approximate centerline measurements. They are a near-axis proxy, not exactly reconstructed centerline values.
 CFD profiles: Phase 5.4 at 300 L/h, Phase 6.4b at 150 L/h. The signed error is CFD minus experiment.

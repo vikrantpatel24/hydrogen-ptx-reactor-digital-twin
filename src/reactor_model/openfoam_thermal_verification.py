@@ -404,7 +404,7 @@ axes[1].set_title("Inlet cooling region")
 axes[1].set_xlim(0, 0.1)
 
 fig.suptitle(
-    "Non-reacting packed-bed reactor — Thermal verification"
+    "Non-reacting packed-bed reactor - Thermal verification"
 )
 
 fig.tight_layout()

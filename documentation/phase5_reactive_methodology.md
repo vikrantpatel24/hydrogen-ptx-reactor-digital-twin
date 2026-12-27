@@ -1,4 +1,4 @@
-# Phase 5 — Reactive, non-isothermal OpenFOAM verification
+# Phase 5 - Reactive, non-isothermal OpenFOAM verification
 
 **Status:** completed numerical verification for the 300 L/h benchmark (26 December 2026). Experimental accuracy and reactive mesh independence have not been established.
 
@@ -164,10 +164,10 @@ Each axial layer is volume averaged using cell volumes. Layer maximum temperatur
 
 The `openfoam/phase5/` directory preserves the original Phase 5 run layout, custom solver source, case inputs, selected solution fields and verification scripts. Excluded compiled files and intermediate solution times can be regenerated. Use OpenFOAM v2312 in a Linux/WSL environment; build the custom solvers with `wmake`. For the verification drivers, use the actual archive as the explicit `--phase5` path rather than relying on the original workstation's home-directory default. Work on a local copy, not the tracked reference data.
 
-- `solver/packedBedSpeciesFoam/` — isothermal solver source and Make configuration.
-- `04_coupled_reactive_300Lh/run_001/packedBedThermalFoam/` — coupled solver source and Make configuration.
-- `04_coupled_reactive_300Lh/run_001/README.md` — detailed run, solver build and reference instructions.
-- `04_coupled_reactive_300Lh/run_001/reference_fv.py` — independently assembled reference calculation using the Phase 4 CSV inputs.
+- `solver/packedBedSpeciesFoam/` - isothermal solver source and Make configuration.
+- `04_coupled_reactive_300Lh/run_001/packedBedThermalFoam/` - coupled solver source and Make configuration.
+- `04_coupled_reactive_300Lh/run_001/README.md` - detailed run, solver build and reference instructions.
+- `04_coupled_reactive_300Lh/run_001/reference_fv.py` - independently assembled reference calculation using the Phase 4 CSV inputs.
 
 To recheck the archived coupled fields from an OpenFOAM/WSL shell at the repository root:
 

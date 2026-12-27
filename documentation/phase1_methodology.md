@@ -1,5 +1,5 @@
 
-# Phase 1 – One-Dimensional Reactor Model
+# Phase 1 - One-Dimensional Reactor Model
 
 ## 1. Objective
 

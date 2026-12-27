@@ -1,4 +1,4 @@
-# Phase 4 — Non-Reacting Thermal Transport Verification
+# Phase 4 - Non-Reacting Thermal Transport Verification
 
 ## 1. Objective
 

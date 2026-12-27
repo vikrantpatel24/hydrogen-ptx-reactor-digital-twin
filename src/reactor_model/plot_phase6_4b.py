@@ -69,13 +69,13 @@ def main():
             raise ValueError("Python and CFD axial profiles have different coordinates")
         for j,(key,ylabel) in enumerate(zip(fields,ylabels)):
             a=ax[j,i]
-            a.plot(z,vals(py,key),color=COLORS[0],lw=2,label="Python — scaled flux")
+            a.plot(z,vals(py,key),color=COLORS[0],lw=2,label="Python - scaled flux")
             a.plot(zc,vals(cfd,key),color=COLORS[1],lw=1,ls="--",marker="o",ms=2.5,
-                   markevery=max(1,len(zc)//20),label="OpenFOAM — actual flux")
+                   markevery=max(1,len(zc)//20),label="OpenFOAM - actual flux")
             a.set_ylabel(ylabel); a.grid(alpha=.22); a.set_xlim(0,.9)
             if j==0:a.set_title(label);a.legend(frameon=False,fontsize=8)
             if j==2:a.set_xlabel("Axial position (m)")
-    fig.suptitle("150 L/h | Python–OpenFOAM axial profiles",fontsize=15,fontweight="bold")
+    fig.suptitle("150 L/h | Python-OpenFOAM axial profiles",fontsize=15,fontweight="bold")
     save(fig,target/"axial_profile_comparison.png")
 
     # 2. Numerical errors and agreement scaled to their independent thresholds.
@@ -84,7 +84,7 @@ def main():
         (audits, ("CO2_balance_error_pct","energy_balance_error_pct","Qdot_kinetics_L1_pct","flow_balance_error_pct"),
          ("CO₂ conservation","Energy conservation","Kinetic source","Flow conservation"),(.1,.1,.1,1e-4),"OpenFOAM numerical errors"),
         (comparison, ("delta_CO2_conversion_pct","delta_T_peak_K","delta_hotspot_z_m","wall_heat_delta_pct"),
-         ("CO₂ conversion","Peak temperature","Hotspot position","Wall heat loss"),(.02,.02,.00201,.1),"Python–OpenFOAM differences")
+         ("CO₂ conversion","Peak temperature","Hotspot position","Wall heat loss"),(.02,.02,.00201,.1),"Python-OpenFOAM differences")
     ]
     for a,(data,keys,labels,tols,title) in zip(ax,groups):
         a.axvline(1,color="#a62e2e",ls="--",lw=1.3,label="Acceptance limit")

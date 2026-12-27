@@ -2,7 +2,7 @@
 
 This repository contains Python and OpenFOAM models of catalytic CO₂ methanation in a wall-cooled fixed-bed reactor. I use a published laboratory benchmark to compare conversion and temperature profiles, and check the numerical solutions through conservation tests, mesh studies and independent finite-volume calculations.
 
-Phases 1–6 are complete for the simplified reactor model. At 300 L/h, OpenFOAM predicts 99.64% conversion without species diffusion; the reported experimental value is about 90%. Aspen Plus process simulation (Phase 7) and the integrated digital twin (Phase 8) are planned.
+Phases 1-6 are complete for the simplified reactor model. At 300 L/h, OpenFOAM predicts 99.64% conversion without species diffusion; the reported experimental value is about 90%. Aspen Plus process simulation (Phase 7) and the integrated digital twin (Phase 8) are planned.
 
 ## Reactor and operating conditions
 
@@ -30,12 +30,12 @@ The benchmark is based on the laboratory reactor and operating conditions descri
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | One-dimensional Python reactor: kinetics, species and energy balances | Completed — numerical verification |
-| 2 | Two-dimensional axial–radial Python reactor and preliminary experimental comparison | Completed — numerical verification |
+| 1 | One-dimensional Python reactor: kinetics, species and energy balances | Completed - numerical verification |
+| 2 | Two-dimensional axial-radial Python reactor and preliminary experimental comparison | Completed - numerical verification |
 | 3 | OpenFOAM isothermal porous flow and Ergun pressure-drop verification | Completed |
 | 4 | OpenFOAM non-reacting thermal transport and Python cross-verification | Completed |
-| 5 | Reactive, non-isothermal OpenFOAM species and heat transport | Completed — numerical verification |
-| 6 | Reactive verification, operating-flow sensitivity and experimental discrepancy assessment | Completed — numerical and diagnostic studies |
+| 5 | Reactive, non-isothermal OpenFOAM species and heat transport | Completed - numerical verification |
+| 6 | Reactive verification, operating-flow sensitivity and experimental discrepancy assessment | Completed - numerical and diagnostic studies |
 | 7 | Aspen Plus process simulation and energy integration | Planned |
 | 8 | Integrated digital twin prototype and operating-condition predictions | Planned |
 
@@ -78,7 +78,7 @@ The selected 20-cell radial grid differs from the finest tested 80-cell referenc
 
 ## Phase 3: Isothermal porous-bed CFD
 
-A 5° axisymmetric wedge represents the homogeneous catalyst bed. Steady incompressible flow is solved using `simpleFoam` with a Darcy–Forchheimer momentum source derived from the Ergun equation.
+A 5° axisymmetric wedge represents the homogeneous catalyst bed. Steady incompressible flow is solved using `simpleFoam` with a Darcy-Forchheimer momentum source derived from the Ergun equation.
 
 The baseline mesh contains 20 radial × 450 axial × 1 circumferential cells (9,000 cells). Mesh topology and geometry checks pass; the maximum non-orthogonality is 0° and maximum skewness is approximately 0.331.
 
@@ -94,7 +94,7 @@ Six mesh configurations were investigated, from 4,500 to 36,000 cells. For the 3
 The comparison checks the porous-resistance implementation against the Ergun equation.
 
 - [CFD methodology](documentation/phase3_isothermal_methodology.md)
-- [Pressure distribution — 300 L/h](results/phase3/paraview/300Lh_pressure_distribution.png)
+- [Pressure distribution - 300 L/h](results/phase3/paraview/300Lh_pressure_distribution.png)
 - [Mesh sensitivity dataset](results/phase3/mesh_study/openfoam_mesh_sensitivity.csv)
 
 ## Phase 4: Non-reacting thermal transport
@@ -114,9 +114,9 @@ An independently assembled sparse Python finite-volume solver uses the same CFD 
 | Baseline steady energy imbalance | 2.50 × 10⁻⁶ % |
 | Baseline wall heat transfer deviation from finest tested mesh | 0.64626% |
 | Baseline mean bed-temperature excess deviation from finest tested mesh | 0.86722% |
-| Python–OpenFOAM volume-weighted temperature RMSE | 6.38 × 10⁻⁸ K |
-| Maximum absolute Python–OpenFOAM cell-temperature difference | 5.42 × 10⁻⁷ K |
-| Relative Python–OpenFOAM wall heat transfer error | 0.00000202% |
+| Python-OpenFOAM volume-weighted temperature RMSE | 6.38 × 10⁻⁸ K |
+| Maximum absolute Python-OpenFOAM cell-temperature difference | 5.42 × 10⁻⁷ K |
+| Relative Python-OpenFOAM wall heat transfer error | 0.00000202% |
 
 ![OpenFOAM and independently assembled Python thermal solutions, including the radial-only comparison](results/phase4/thermal_reference_comparison.png)
 
@@ -126,7 +126,7 @@ For this synthetic benchmark, axial conduction supplies approximately 24.08% of 
 
 - [Thermal methodology](documentation/phase4_thermal_methodology.md)
 - [Thermal mesh sensitivity dataset](results/phase4/thermal_mesh_study_summary.csv)
-- [Python–OpenFOAM comparison data](results/phase4/thermal_reference_summary.csv)
+- [Python-OpenFOAM comparison data](results/phase4/thermal_reference_summary.csv)
 - [Axial temperature profiles](results/phase4/thermal_axial_comparison.csv)
 
 ## Phase 5: Coupled reactive CFD
@@ -194,7 +194,7 @@ At 150 L/h, the Python and OpenFOAM peak cell temperatures differ by less than 5
 ## Software and numerical methods
 
 - **Python:** NumPy, SciPy, Matplotlib, sparse linear algebra, implicit ODE integration and finite-volume discretization.
-- **OpenFOAM v2312 / WSL2:** axisymmetric wedge meshing, porous momentum sources, pressure–velocity coupling, scalar transport and custom C++ reactive solvers.
+- **OpenFOAM v2312 / WSL2:** axisymmetric wedge meshing, porous momentum sources, pressure-velocity coupling, scalar transport and custom C++ reactive solvers.
 - **ParaView:** CFD visualization and axial profile extraction.
 - **Git:** version-controlled case dictionaries, verification scripts, documentation and results.
 - **Aspen Plus:** planned for process-level modelling and heat integration; not yet implemented.
@@ -237,7 +237,7 @@ checkMesh -allGeometry -allTopology
 simpleFoam
 ```
 
-The [Phase 4 methodology](documentation/phase4_thermal_methodology.md) describes the thermal case setup and required transfer of the corresponding mesh, converged velocity and conservative face flux from Phase 3. The Phase 3–4 archives omit generated CFD meshes and complete solution folders; selected Phase 5 mesh and solution fields are preserved for verification.
+The [Phase 4 methodology](documentation/phase4_thermal_methodology.md) describes the thermal case setup and required transfer of the corresponding mesh, converged velocity and conservative face flux from Phase 3. The Phase 3-4 archives omit generated CFD meshes and complete solution folders; selected Phase 5 mesh and solution fields are preserved for verification.
 
 The independent thermal Python verification can be reproduced without running OpenFOAM because its cell and face input datasets are included in the repository:
 

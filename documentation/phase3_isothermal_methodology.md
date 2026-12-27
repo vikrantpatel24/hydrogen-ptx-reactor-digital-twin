@@ -1,4 +1,4 @@
-# Phase 3 — Isothermal Porous-Bed CFD
+# Phase 3 - Isothermal Porous-Bed CFD
 
 ## Objective
 

@@ -260,7 +260,7 @@ for flow_L_h, velocity in operating_conditions.items():
         pressure_cfd,
         color=colors[flow_L_h],
         linewidth=2,
-        label=f"OpenFOAM — {flow_L_h} L/h"
+        label=f"OpenFOAM - {flow_L_h} L/h"
     )
 
     axes[0].plot(
@@ -269,7 +269,7 @@ for flow_L_h, velocity in operating_conditions.items():
         color=colors[flow_L_h],
         linestyle="--",
         linewidth=1.5,
-        label=f"Ergun — {flow_L_h} L/h"
+        label=f"Ergun - {flow_L_h} L/h"
     )
 
 
@@ -300,7 +300,7 @@ axes[1].legend()
 axes[1].grid(alpha=0.3)
 
 
-fig.suptitle("OpenFOAM–Ergun Pressure Profile Verification")
+fig.suptitle("OpenFOAM-Ergun Pressure Profile Verification")
 
 fig.tight_layout()
 

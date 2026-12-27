@@ -1,4 +1,4 @@
-# Phase 6 — Reactive refinement and experimental discrepancy assessment
+# Phase 6 - Reactive refinement and experimental discrepancy assessment
 
 ## 1. Objective and benchmark
 
@@ -8,7 +8,7 @@ The reference is the 40 mm internal-diameter, 0.9 m packed-bed reactor from Mart
 
 The baseline solves CO₂ mass fraction and temperature using a conservative, pressure-corrected volumetric flux from isothermal porous flow. Momentum is not solved simultaneously with the reacting species and energy equations. H₂, CH₄ and H₂O are reconstructed from single-reaction stoichiometry. Common species diffusivities of zero and 5 × 10⁻⁵ m²/s are compared.
 
-## 2. Reactive mesh and pseudo-time sensitivity (Phases 6.1–6.2)
+## 2. Reactive mesh and pseudo-time sensitivity (Phases 6.1-6.2)
 
 The mesh investigation varies radial and axial resolution separately and jointly, using the established 9,000-cell baseline, the same reaction model, and the same two species diffusivity configurations. The mesh studies quantify discretization sensitivity; the finest tested resolution is not an analytical solution.
 
@@ -172,5 +172,5 @@ The verified reactor calculations can be used as inputs to a process-level Aspen
 
 ## References
 
-1. Martinez Molina, M., Kern, C., and Jess, A. (2016). *Catalytic Hydrogenation of Carbon Dioxide to Methane in Wall-Cooled Fixed-Bed Reactors*. Chemical Engineering & Technology, 39(12), 2404–2415. [DOI](https://doi.org/10.1002/ceat.201500614).
+1. Martinez Molina, M., Kern, C., and Jess, A. (2016). *Catalytic Hydrogenation of Carbon Dioxide to Methane in Wall-Cooled Fixed-Bed Reactors*. Chemical Engineering & Technology, 39(12), 2404-2415. [DOI](https://doi.org/10.1002/ceat.201500614).
 2. GRI-Mech 3.0 thermodynamic data, NASA7 polynomials for CO₂, H₂, CH₄ and H₂O. [Cantera data listing](https://www.cantera.org/dev/examples/input/gri30.html).
