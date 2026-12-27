@@ -6,7 +6,7 @@ A research-oriented computational engineering project developing a multi-fidelit
 
 The project progresses from reduced-order reactive models to porous-media CFD, using published experimental data, conservation checks, mesh refinement and cross-code verification. Aspen Plus process integration and digital twin functionality are planned future stages.
 
-**Current status:** Phases 1–5 completed (numerical verification); Phase 6 — reactive model refinement and physical validation — is next. The reactor is not yet a fully experimentally validated digital twin.
+**Current status:** Phases 1–6 completed for the simplified reactor benchmark. Numerical verification and experimental discrepancy assessment are complete; the remaining model-form errors are documented. Phase 7 (Aspen Plus process simulation and energy integration) is next. The reactor is not yet a fully experimentally validated digital twin.
 
 ## Project at a glance
 
@@ -39,7 +39,7 @@ The benchmark is based on the laboratory reactor and operating conditions descri
 | 3 | OpenFOAM isothermal porous flow and Ergun pressure-drop verification | Completed |
 | 4 | OpenFOAM non-reacting thermal transport and Python cross-verification | Completed |
 | 5 | Reactive, non-isothermal OpenFOAM species and heat transport | Completed — numerical verification |
-| 6 | Higher-fidelity reactive model, mesh sensitivity and experimental validation | Next |
+| 6 | Reactive verification, operating-flow sensitivity and experimental discrepancy assessment | Completed — numerical and diagnostic studies |
 | 7 | Aspen Plus process simulation and energy integration | Planned |
 | 8 | Integrated digital twin prototype and operating-condition predictions | Planned |
 
@@ -170,6 +170,31 @@ The approximately 100% prediction is rounded and sensitive to kinetic regulariza
 - [Heat-generation fields](results/phase5/reactive_postprocessing/heat_release_fields.png)
 - [Thermal energy balance](results/phase5/reactive_postprocessing/heat_balance.png)
 
+## Phase 6 — Reactive refinement and experimental discrepancy assessment
+
+The reactive benchmark was extended with mesh and pseudo-time-step sensitivity, physical parameter sensitivity, a five-point operating-flow screening, and a cross-code check based on a separately converged 150 L/h porous-flow solution. All reactive calculations retain a frozen flow field; the 225, 375 and 450 L/h screening points use scaled fluxes rather than independently solved momentum fields.
+
+| Result | 300 L/h | 150 L/h |
+|---|---:|---:|
+| Reported experimental CO₂ conversion (rounded) | 90% | ≈100% |
+| OpenFOAM, no species diffusion | 99.64% | ≈100% |
+| OpenFOAM near-axis temperature RMSE (no diffusion) | 6.82 K | 5.78 K |
+| Refined Python enthalpy/flow-transfer model conversion | 99.67% | ≈100% |
+| Refined Python near-axis temperature RMSE | 6.19 K | 5.07 K |
+
+At 150 L/h, Python and OpenFOAM peak cell temperatures agree within 5 × 10⁻⁸ K for the tested frozen-flux configurations. This demonstrates cross-code numerical consistency, not experimental accuracy. The higher-fidelity enthalpy calculation improves temperature agreement but does not explain the roughly ten-percentage-point conversion discrepancy at 300 L/h. The experimental temperatures are visually estimated from Figure 4, and the innermost cell values are only near-axis approximations.
+
+![OpenFOAM/Python operating-flow comparison](results/phase6/operating_flow_openfoam_150Lh/operating_flow_verified_point.png)
+
+![Preliminary experimental temperature comparison](results/phase6/experimental_validation/experimental_temperature_comparison.png)
+
+- [Phase 6 methodology and limitations](documentation/phase6_methodology.md)
+- [Reactive mesh study](results/phase6/reactive_mesh_study/)
+- [Pseudo-time study](results/phase6/reactive_pseudotime_study/)
+- [Operating-flow verification](results/phase6/operating_flow_openfoam_150Lh/)
+- [Model-form diagnostics](results/phase6/model_form_diagnostics/)
+- [Physical-closure diagnostics](results/phase6/physical_closure_diagnostics/)
+
 ## Software and numerical methods
 
 - **Python:** NumPy, SciPy, Matplotlib, sparse linear algebra, implicit ODE integration and finite-volume discretization.
@@ -192,6 +217,7 @@ results/phase2/           Two-dimensional results and sensitivity analysis
 results/phase3/           Porous-flow verification and ParaView outputs
 results/phase4/           Thermal verification, datasets and plots
 results/phase5/           Reactive verification, conservation and field plots
+results/phase6/           Reactive sensitivity, operating-flow and experimental assessment
 ```
 
 ## Reproducing the results
@@ -233,7 +259,7 @@ python src/reactor_model/run_phase5_6.py --plot-only results/phase5/reactive_pos
 
 The completed work establishes numerical consistency under the selected modelling assumptions. The homogeneous porous representation, constant gas properties, simplified wall heat transfer, approximate experimental temperature data and limited operating range still restrict predictive accuracy.
 
-Reactive transport and thermal coupling are implemented for the simplified benchmark. Improved variable-property and hydrodynamic coupling, physical transport closure, reactive mesh refinement and experimental validation remain future work. The current thermal mesh study establishes integral accuracy for the non-reacting benchmark, not mesh independence of reactive hotspots. Pseudo-time convergence is not a validation of physical reactor dynamics.
+Reactive mesh and pseudo-time-step sensitivity, frozen-flow cross-code verification, and physical-closure diagnostics have been investigated in Phase 6. The variable-property enthalpy treatment does not resolve the 300 L/h conversion discrepancy. Fully coupled variable-density momentum, species-specific diffusion, independent catalyst kinetics, and higher-quality experimental data remain limitations and future work. Pseudo-time convergence is not validation of physical reactor dynamics.
 
 Aspen Plus integration and online or dynamic digital twin functionality are planned; they are not yet present.
 

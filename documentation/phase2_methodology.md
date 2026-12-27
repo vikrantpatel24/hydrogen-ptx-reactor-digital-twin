@@ -54,9 +54,9 @@ The catalyst bulk density is interpreted as catalyst mass per unit packed-bed vo
 
 The Sabatier reaction is represented by:
 
-$$
+```math
 \mathrm{CO_2 + 4H_2 \rightleftharpoons CH_4 + 2H_2O}
-$$
+```
 
 The reversible kinetic expression uses the published Arrhenius parameters, reaction orders and equilibrium correlation (Equations 14–19).
 
@@ -68,11 +68,11 @@ The reactor cross-section is divided into concentric annular control volumes.
 
 The steady-state species balance for annulus $i$ is:
 
-$$
+```math
 \frac{dF_{j,i}}{dz}
 =
 \nu_j \rho_b A_i r_i
-$$
+```
 
 where:
 
@@ -84,15 +84,15 @@ where:
 
 The stoichiometric coefficients are:
 
-$$
+```math
 \boldsymbol{\nu}=(-1,-4,1,2)
-$$
+```
 
 ### 3.3 Energy Balance
 
 The energy balance for each annular control volume is:
 
-$$
+```math
 \dot{m}_i c_p \frac{dT_i}{dz}
 =
 (-\Delta H_R)\rho_b A_i r_i
@@ -100,7 +100,7 @@ $$
 q_{i-1/2}
 -
 q_{i+1/2}
-$$
+```
 
 where:
 
@@ -152,9 +152,9 @@ Additional numerical features include:
 
 Centerline temperature is reconstructed using radial symmetry and the innermost two cell-center temperatures:
 
-$$
+```math
 T(0,z)\approx\frac{9T_0-T_1}{8}
-$$
+```
 
 The conservation checks establish internal numerical consistency but do not independently establish experimental accuracy.
 

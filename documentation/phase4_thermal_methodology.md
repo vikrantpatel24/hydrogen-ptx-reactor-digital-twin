@@ -41,23 +41,23 @@ non-reacting cooling benchmark.
 Thermal transport was represented by the passive scalar
 convection-diffusion equation:
 
-$$
+```math
 \frac{\partial T}{\partial t}
 +\nabla\cdot(\mathbf{U}T)
 =
 \nabla\cdot(\alpha_{\mathrm{eff}}\nabla T)
-$$
+```
 
 The converged velocity and pressure-corrected volumetric
 face flux from Phase 3 were used as frozen flow fields.
 
 Thermal diffusivity was calculated from:
 
-$$
+```math
 \alpha_{\mathrm{eff}}
 =
 \frac{k_{\mathrm{eff}}}{\rho c_p}
-$$
+```
 
 The OpenFOAM thermal conductivity was isotropic. The
 time-dependent calculation was used to obtain a steady
@@ -76,13 +76,13 @@ solution rather than represent physical reactor startup.
 The effective wall heat transfer coefficient was calculated
 using the internal and external thermal resistances:
 
-$$
+```math
 h_{\mathrm{wall}}
 =
 \left(
 \frac{1}{h_i}+\frac{1}{h_o}
 \right)^{-1}
-$$
+```
 
 The resulting coefficient was approximately
 159.19 W/(m2 K).

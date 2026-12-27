@@ -1,0 +1,5 @@
+flow_L_h,case,D_m2_s,n_approx_points,MAE_K,RMSE_K,bias_K,max_absolute_error_K,CO2_conversion_reference_pct,source
+300,no_diffusion,0.0,8,6.208364275484978,6.820615157511029,-6.208364275484978,10.761348025409973,90,openfoam\phase5\04_coupled_reactive_300Lh\run_001\no_diffusion\axial_profile.csv
+300,diffusion_5e-5,5e-05,8,6.068783062103723,6.703158702639898,-6.068783062103723,10.717341830824978,90,openfoam\phase5\04_coupled_reactive_300Lh\run_001\diffusion_5e-5\axial_profile.csv
+150,no_diffusion,0.0,8,4.950604537561233,5.7810493326557895,-4.950604537561233,10.672061287729974,100,results\phase6\operating_flow_openfoam_150Lh\no_diffusion_axial_profile.csv
+150,diffusion_5e-5,5e-05,8,4.761146372977475,5.579792083459387,-4.761146372977475,10.459746522339998,100,results\phase6\operating_flow_openfoam_150Lh\diffusion_5e-5_axial_profile.csv
