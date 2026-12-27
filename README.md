@@ -1,14 +1,10 @@
 # Hydrogen Power-to-X Reactor Digital Twin
 
-**Catalytic CO₂ methanation | Packed-bed reactor modelling | Python and OpenFOAM**
+This repository contains Python and OpenFOAM models of catalytic CO₂ methanation in a wall-cooled fixed-bed reactor. I use a published laboratory benchmark to compare conversion and temperature profiles, and check the numerical solutions through conservation tests, mesh studies and independent finite-volume calculations.
 
-A research-oriented computational engineering project developing a multi-fidelity model of a wall-cooled catalytic fixed-bed reactor for hydrogen-based Power-to-X.
+Phases 1–6 are complete for the simplified reactor model. At 300 L/h, OpenFOAM predicts 99.64% conversion without species diffusion; the reported experimental value is about 90%. Aspen Plus process simulation (Phase 7) and the integrated digital twin (Phase 8) are planned.
 
-The project progresses from reduced-order reactive models to porous-media CFD, using published experimental data, conservation checks, mesh refinement and cross-code verification. Aspen Plus process integration and digital twin functionality are planned future stages.
-
-**Current status:** Phases 1–6 completed for the simplified reactor benchmark. Numerical verification and experimental discrepancy assessment are complete; the remaining model-form errors are documented. Phase 7 (Aspen Plus process simulation and energy integration) is next. The reactor is not yet a fully experimentally validated digital twin.
-
-## Project at a glance
+## Reactor and operating conditions
 
 | Parameter | Value |
 |---|---:|
@@ -30,7 +26,7 @@ The benchmark is based on the laboratory reactor and operating conditions descri
 
 *Phase 2: predicted temperature fields at 300 and 150 L/h. The axisymmetric half-domain is mirrored for visualization; the axes are not to geometric scale.*
 
-## Development roadmap
+## Development phases
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -43,7 +39,7 @@ The benchmark is based on the laboratory reactor and operating conditions descri
 | 7 | Aspen Plus process simulation and energy integration | Planned |
 | 8 | Integrated digital twin prototype and operating-condition predictions | Planned |
 
-## Phase 1 — One-dimensional reactor modelling
+## Phase 1: One-dimensional reactor modelling
 
 A steady-state Python model implements reversible Arrhenius kinetics, coupled molar species and energy balances, wall heat transfer, and Ergun pressure-drop estimates. Numerical tests cover atomic, mass and energy conservation and refinement.
 
@@ -53,7 +49,7 @@ A steady-state Python model implements reversible Arrhenius kinetics, coupled mo
 - [Conversion comparison](results/phase1/experimental_conversion_comparison.png)
 - [Temperature comparison](results/phase1/centerline_temperature_comparison.png)
 
-## Phase 2 — Two-dimensional axisymmetric reactor modelling
+## Phase 2: Two-dimensional axisymmetric reactor modelling
 
 The reduced-order model divides the cross-section into concentric annular control volumes with effective radial heat transfer and adaptive implicit axial integration. It incorporates reversible methanation kinetics and predicts axial and radial temperature and concentration profiles.
 
@@ -80,7 +76,7 @@ The selected 20-cell radial grid differs from the finest tested 80-cell referenc
 - [Conversion comparison](results/phase2/conversion_validation_2d.png)
 - [Parameter sensitivity](results/phase2/parameter_sensitivity_2d.png)
 
-## Phase 3 — Isothermal porous-bed CFD in OpenFOAM
+## Phase 3: Isothermal porous-bed CFD
 
 A 5° axisymmetric wedge represents the homogeneous catalyst bed. Steady incompressible flow is solved using `simpleFoam` with a Darcy–Forchheimer momentum source derived from the Ergun equation.
 
@@ -95,17 +91,17 @@ The baseline mesh contains 20 radial × 450 axial × 1 circumferential cells (9,
 
 Six mesh configurations were investigated, from 4,500 to 36,000 cells. For the 300 L/h case, the baseline pressure drop differs from the finest tested mesh by 0.02718%.
 
-**This is numerical verification of the porous-resistance implementation against Ergun, not independent experimental validation of reactive flow.**
+The comparison checks the porous-resistance implementation against the Ergun equation.
 
 - [CFD methodology](documentation/phase3_isothermal_methodology.md)
 - [Pressure distribution — 300 L/h](results/phase3/paraview/300Lh_pressure_distribution.png)
 - [Mesh sensitivity dataset](results/phase3/mesh_study/openfoam_mesh_sensitivity.csv)
 
-## Phase 4 — Non-reacting thermal transport in OpenFOAM
+## Phase 4: Non-reacting thermal transport
 
 The porous-flow solution is extended to thermal convection and conduction using `scalarTransportFoam`, constant properties and a mixed (Robin) wall-cooling boundary condition. The converged velocity and pressure-corrected volumetric face flux are transferred from Phase 3.
 
-An initial temperature overshoot and undershoot were eliminated by transferring the original pressure-corrected face flux. All six thermal mesh configurations subsequently satisfied temperature boundedness within numerical tolerance.
+Transferring the pressure-corrected face flux removed the initial temperature overshoot and undershoot. The temperature remained within the expected bounds on all six meshes, within numerical tolerance.
 
 An independently assembled sparse Python finite-volume solver uses the same CFD mesh geometry, conservative face fluxes and isotropic thermal diffusion for like-for-like verification.
 
@@ -124,7 +120,7 @@ An independently assembled sparse Python finite-volume solver uses the same CFD 
 
 ![OpenFOAM and independently assembled Python thermal solutions, including the radial-only comparison](results/phase4/thermal_reference_comparison.png)
 
-*The OpenFOAM and isotropic Python profiles overlap. The radial-only case neglects axial diffusion and is shown to quantify a modelling assumption, not as the like-for-like reference.*
+*OpenFOAM and the isotropic Python solution overlap. The radial-only solution omits axial diffusion.*
 
 For this synthetic benchmark, axial conduction supplies approximately 24.08% of the total inlet heat input. Including axial diffusion increases wall heat removal by approximately 31.72% relative to the radial-only case. Reported heat rates refer to the 5° wedge.
 
@@ -133,7 +129,7 @@ For this synthetic benchmark, axial conduction supplies approximately 24.08% of 
 - [Python–OpenFOAM comparison data](results/phase4/thermal_reference_summary.csv)
 - [Axial temperature profiles](results/phase4/thermal_axial_comparison.csv)
 
-## Phase 5 — Coupled, wall-cooled reactive CFD in OpenFOAM
+## Phase 5: Coupled reactive CFD
 
 Two custom OpenFOAM solvers implement the isothermal reactive CO₂ benchmark and coupled non-isothermal methanation. The workflow adds passive species transport, reversible reaction kinetics, an exothermic source, thermal feedback and conservation checks in stages.
 
@@ -161,7 +157,7 @@ The cumulative conservation audit also passes mass, carbon, hydrogen and oxygen 
 
 *The cell fields use a shared color scale and an exaggerated radial aspect ratio. Hotspots are hottest cell centers, not interpolated centerline maxima.*
 
-The approximately 100% prediction is rounded and sensitive to kinetic regularization near CO₂ depletion. The earlier experimental benchmark at 300 L/h reports approximately 90% conversion, so this is not physical validation or a demonstrated real-reactor efficiency.
+The near-complete conversion is a rounded model prediction. The concentration regularization is relevant near CO₂ depletion. The reported experimental conversion at 300 L/h is approximately 90%.
 
 - [Reactive methodology and detailed verification](documentation/phase5_reactive_methodology.md)
 - [Coupled numerical summary](results/phase5/reactive_postprocessing/coupled_summary.csv)
@@ -170,9 +166,9 @@ The approximately 100% prediction is rounded and sensitive to kinetic regulariza
 - [Heat-generation fields](results/phase5/reactive_postprocessing/heat_release_fields.png)
 - [Thermal energy balance](results/phase5/reactive_postprocessing/heat_balance.png)
 
-## Phase 6 — Reactive refinement and experimental discrepancy assessment
+## Phase 6: Sensitivity studies and comparison with experiments
 
-The reactive benchmark was extended with mesh and pseudo-time-step sensitivity, physical parameter sensitivity, a five-point operating-flow screening, and a cross-code check based on a separately converged 150 L/h porous-flow solution. All reactive calculations retain a frozen flow field; the 225, 375 and 450 L/h screening points use scaled fluxes rather than independently solved momentum fields.
+I tested mesh size, pseudo-time step and physical parameters, then ran a five-point flow-rate study. The 150 L/h case uses a separately converged porous-flow solution. The 225, 375 and 450 L/h cases use scaled fluxes. All reactive cases retain frozen flow fields.
 
 | Result | 300 L/h | 150 L/h |
 |---|---:|---:|
@@ -182,7 +178,7 @@ The reactive benchmark was extended with mesh and pseudo-time-step sensitivity, 
 | Refined Python enthalpy/flow-transfer model conversion | 99.67% | ≈100% |
 | Refined Python near-axis temperature RMSE | 6.19 K | 5.07 K |
 
-At 150 L/h, Python and OpenFOAM peak cell temperatures agree within 5 × 10⁻⁸ K for the tested frozen-flux configurations. This demonstrates cross-code numerical consistency, not experimental accuracy. The higher-fidelity enthalpy calculation improves temperature agreement but does not explain the roughly ten-percentage-point conversion discrepancy at 300 L/h. The experimental temperatures are visually estimated from Figure 4, and the innermost cell values are only near-axis approximations.
+At 150 L/h, the Python and OpenFOAM peak cell temperatures differ by less than 5 × 10⁻⁸ K when both use the same frozen flux. The refined enthalpy model reduces the temperature RMSE against the experiment, but the conversion discrepancy at 300 L/h remains close to ten percentage points. Experimental temperatures were estimated from Figure 4; the innermost cell values approximate the centerline temperature.
 
 ![OpenFOAM/Python operating-flow comparison](results/phase6/operating_flow_openfoam_150Lh/operating_flow_verified_point.png)
 
@@ -257,11 +253,9 @@ python src/reactor_model/run_phase5_6.py --plot-only results/phase5/reactive_pos
 
 ## Limitations and next steps
 
-The completed work establishes numerical consistency under the selected modelling assumptions. The homogeneous porous representation, constant gas properties, simplified wall heat transfer, approximate experimental temperature data and limited operating range still restrict predictive accuracy.
+The model assumes a homogeneous porous bed, frozen flow fields, simplified wall heat transfer and common or zero species diffusivity. The baseline uses constant gas properties. The variable-property enthalpy model still overpredicts conversion at 300 L/h. The available experimental temperatures are approximate and the operating range is limited.
 
-Reactive mesh and pseudo-time-step sensitivity, frozen-flow cross-code verification, and physical-closure diagnostics have been investigated in Phase 6. The variable-property enthalpy treatment does not resolve the 300 L/h conversion discrepancy. Fully coupled variable-density momentum, species-specific diffusion, independent catalyst kinetics, and higher-quality experimental data remain limitations and future work. Pseudo-time convergence is not validation of physical reactor dynamics.
-
-Aspen Plus integration and online or dynamic digital twin functionality are planned; they are not yet present.
+Further physical modelling requires variable-density reactive flow, species-specific transport, independent catalyst kinetics and better experimental data. The pseudo-time calculations establish steady-state convergence only. Aspen Plus integration and online or dynamic digital twin functionality are not yet implemented.
 
 ## Benchmark reference
 
