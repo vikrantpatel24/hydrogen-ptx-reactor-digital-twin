@@ -4,3 +4,7 @@ __pycache__/
 .vscode/
 .env
 .ipynb_checkpoints/
+
+# Local figure-export helpers
+/src/reactor_model/plot_phase6_4b.py
+/local-tools/

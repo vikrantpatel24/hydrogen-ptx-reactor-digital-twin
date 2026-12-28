@@ -151,7 +151,7 @@ Run the scripts from the repository root in order:
 
 - run_phase6_3.py
 - run_phase6_4.py
-- plot_phase6_4b.py (reads saved OpenFOAM comparison data)
+- Optional local plotting of the saved OpenFOAM comparison data (published figures are provided).
 - run_phase6_5a.py
 - run_phase6_5b.py
 - run_phase6_5c.py

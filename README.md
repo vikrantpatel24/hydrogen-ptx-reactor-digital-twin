@@ -260,3 +260,7 @@ Further physical modelling requires variable-density reactive flow, species-spec
 ## Benchmark reference
 
 Martinez Molina, M., Kern, C., and Jess, A. (2016). Laboratory investigation of catalytic CO₂ methanation in wall-cooled fixed-bed reactors. The exact benchmark conditions, assumptions and source details are discussed in the [Phase 2 methodology](documentation/phase2_methodology.md).
+
+## Code and reproducibility scope
+
+The Python reactor models, numerical reference calculations and OpenFOAM solver code are integral to this study and are retained for review. Selected figure-export helpers are kept locally; the corresponding results and methodology remain available. The project includes assisted implementation and is not intended as a claim of independent advanced Python development.
