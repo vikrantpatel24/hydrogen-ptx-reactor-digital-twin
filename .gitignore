@@ -8,3 +8,10 @@ __pycache__/
 # Local figure-export helpers
 /src/reactor_model/plot_phase6_4b.py
 /local-tools/
+
+# Local duplicate runners and figure-export helpers
+/openfoam/phase5/run_phase5_2.py
+/openfoam/phase5/run_phase5_3.py
+/openfoam/phase5/run_phase5_5.py
+/openfoam/phase5/run_phase5_6.py
+/src/reactor_model/run_phase5_6.py

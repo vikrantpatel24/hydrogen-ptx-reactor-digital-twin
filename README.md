@@ -245,11 +245,7 @@ The independent thermal Python verification can be reproduced without running Op
 python src/reactor_model/openfoam_thermal_verification.py
 ```
 
-For Phase 5, use the [reactive methodology](documentation/phase5_reactive_methodology.md) and the detailed run instructions in the archived coupled case. To regenerate the final figures from the saved CSV data:
-
-```bash
-python src/reactor_model/run_phase5_6.py --plot-only results/phase5/reactive_postprocessing
-```
+For Phase 5, use the [reactive methodology](documentation/phase5_reactive_methodology.md) and the detailed run instructions in the archived coupled case. The final figures and their source CSV data are included. Optional figure-export scripts are retained locally and are not required to inspect or recalculate the reported results.
 
 ## Limitations and next steps
 

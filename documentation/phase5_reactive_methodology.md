@@ -176,11 +176,7 @@ python3 openfoam/phase5/04_coupled_reactive_300Lh/run_001/run.py \
   --check-only openfoam/phase5/04_coupled_reactive_300Lh/run_001
 ```
 
-This rewrites the verification CSV outputs, not the original fields. To reproduce the five published figures independently of OpenFOAM, using the exported CSV data, activate the Python environment with Matplotlib and NumPy:
-
-```bash
-python src/reactor_model/run_phase5_6.py --plot-only results/phase5/reactive_postprocessing
-```
+This rewrites the verification CSV outputs, not the original fields. The five published figures and exported CSV data are retained in the repository. The optional figure-export helper is local; the figures can also be regenerated from the CSV tables using plotting software.
 
 Actual field and script presence should be checked when archiving; Git ignore rules must not silently omit the mesh or initial/final fields needed by the verification driver.
 

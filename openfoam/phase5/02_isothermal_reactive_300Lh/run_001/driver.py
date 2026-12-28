@@ -261,7 +261,7 @@ def recompute(folder):
     """Optional SciPy check with the exported Phase 4 geometry and frozen phi.
 
     Example from the Windows repository root:
-      python run_phase5_2.py --reference results/phase4/reference_input
+      python openfoam/phase5/02_isothermal_reactive_300Lh/run_001/driver.py --reference results/phase4/reference_input
     The normal WSL solver run uses only Python's standard library.
     """
     try:
