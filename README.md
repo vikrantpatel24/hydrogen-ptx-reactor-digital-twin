@@ -1,8 +1,8 @@
-# Hydrogen Power-to-X Reactor Digital Twin
+# CO₂ Methanation Reactor Model
 
 This repository contains Python and OpenFOAM models of catalytic CO₂ methanation in a wall-cooled fixed-bed reactor. I use a published laboratory benchmark to compare conversion and temperature profiles, and check the numerical solutions through conservation tests, mesh studies and independent finite-volume calculations.
 
-Phases 1-6 are complete for the simplified reactor model. At 300 L/h, OpenFOAM predicts 99.64% conversion without species diffusion; the reported experimental value is about 90%. Aspen Plus process simulation (Phase 7) and the integrated digital twin (Phase 8) are planned.
+Phases 1-6 are complete for the simplified reactor model. At 300 L/h, OpenFOAM predicts 99.64% conversion without species diffusion; the reported experimental value is about 90%. The current priority is to investigate the experimental discrepancy before process integration. This is a reactor model, not an operational digital twin; it has no connection to live plant data.
 
 ## Reactor and operating conditions
 
@@ -36,8 +36,8 @@ The benchmark is based on the laboratory reactor and operating conditions descri
 | 4 | OpenFOAM non-reacting thermal transport and Python cross-verification | Completed |
 | 5 | Reactive, non-isothermal OpenFOAM species and heat transport | Completed - numerical verification |
 | 6 | Reactive verification, operating-flow sensitivity and experimental discrepancy assessment | Completed - numerical and diagnostic studies |
-| 7 | Aspen Plus process simulation and energy integration | Planned |
-| 8 | Integrated digital twin prototype and operating-condition predictions | Planned |
+| Next | Kinetics and catalyst-transport assessment | Planned |
+| Later | Aspen Plus process integration and operating-condition studies | Planned |
 
 ## Phase 1: One-dimensional reactor modelling
 
@@ -251,7 +251,7 @@ For Phase 5, use the [reactive methodology](documentation/phase5_reactive_method
 
 The model assumes a homogeneous porous bed, frozen flow fields, simplified wall heat transfer and common or zero species diffusivity. The baseline uses constant gas properties. The variable-property enthalpy model still overpredicts conversion at 300 L/h. The available experimental temperatures are approximate and the operating range is limited.
 
-Further physical modelling requires variable-density reactive flow, species-specific transport, independent catalyst kinetics and better experimental data. The pseudo-time calculations establish steady-state convergence only. Aspen Plus integration and online or dynamic digital twin functionality are not yet implemented.
+The next tests will check the original rate expression, rate basis and fitted temperature range, then use documented catalyst properties to assess film and pore diffusion limitations. Conversion and temperature should be compared at both experimental flow rates before introducing additional fitted parameters. Further physical modelling requires variable-density reactive flow, species-specific transport, independent catalyst kinetics and better experimental data. The pseudo-time calculations establish steady-state convergence only. Aspen Plus integration and online or dynamic digital twin functionality are not yet implemented.
 
 ## Benchmark reference
 
