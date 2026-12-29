@@ -156,7 +156,7 @@ Centerline temperature is reconstructed using radial symmetry and the innermost 
 T(0,z)\approx\frac{9T_0-T_1}{8}
 ```
 
-The conservation checks establish internal numerical consistency but do not independently establish experimental accuracy.
+The conservation checks establish internal numerical consistency.
 
 ---
 
@@ -363,29 +363,10 @@ The outputs include:
 
 ---
 
-## 10. Model Limitations
-
-The current two-dimensional reactor model contains the following simplifying assumptions:
-
-- Constant gas thermophysical properties
-- Constant effective radial thermal conductivity
-- Constant wall heat-transfer coefficients
-- Negligible pressure drop
-- No radial species exchange
-- Neglected axial thermal dispersion
-- Simplified catalyst-bed representation
-- No detailed intraparticle heat and mass transfer
-- Assumed bed porosity
-- Limited operating conditions
-- Approximate experimental temperature data extracted from published figures
-
-The model also neglects the local catalyst-bed packing irregularity around the thermocouple support described in the reference publication.
-
-Quantitative validation against the published radial temperature profiles in Figure 4b and Figure 4d remains future work.
-
-Numerical verification and conservation checks have been completed. However, the experimental temperature and conversion discrepancies demonstrate that further physical model development is required.
+See the [project limitations](../README.md#limitations) for the assumptions and remaining validation work.
 
 ---
+
 
 ## 11. Conclusion
 

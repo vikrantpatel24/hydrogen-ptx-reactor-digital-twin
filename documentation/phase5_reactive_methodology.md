@@ -180,13 +180,7 @@ This rewrites the verification CSV outputs, not the original fields. The five pu
 
 Actual field and script presence should be checked when archiving; Git ignore rules must not silently omit the mesh or initial/final fields needed by the verification driver.
 
-## 6. Limitations and Phase 6
+## 6. Phase 6
 
-- At the same reference 300 L/h operating point, the model predicts conversion higher than the approximately 90% experimental conversion reported in the earlier benchmark. Near-complete predicted conversion is not an experimental achievement.
-- Frozen hydrodynamics and gas properties omit density variation, changes to axial velocity, pressure coupling and composition-dependent transport.
-- H₂, CH₄ and H₂O are reconstructed, so independent diffusion or species-specific transport cannot be assessed.
-- The effective isotropic conductivity, wall model, constant reaction enthalpy and simplified kinetic regularization require physical sensitivity analysis.
-- Convergence and cross-code agreement on 9,000 cells do not establish reactive hotspot mesh independence.
-- A steady pseudo-time calculation is not a dynamic or real-time digital twin.
+Phase 6 investigates reactive mesh refinement, conversion and physical closures. See the [project limitations](../README.md#limitations).
 
-Phase 6 will prioritize reactive mesh refinement, investigation of the conversion discrepancy, improved physical closures and comparison against experimental conversion and temperature profiles. Process-level Aspen integration and a digital twin prototype remain later stages.

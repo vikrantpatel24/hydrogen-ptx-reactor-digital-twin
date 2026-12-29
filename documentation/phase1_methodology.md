@@ -41,24 +41,13 @@ DOI: 10.1002/ceat.201500614
 
 Conversion values are rounded.
 
-## 6. Model Limitations
+See the [project limitations](../README.md#limitations) for the modelling assumptions and validation scope.
 
-- Radial temperature and concentration gradients are neglected.
-- Gas heat capacity is treated as constant.
-- Bed porosity and gas viscosity are assumed.
-- Wall heat transfer is represented using a simplified
-  overall heat-transfer coefficient.
-- Experimental temperature points are visually estimated
-  from published figures.
-- Bed-average temperature is not directly equivalent
-  to experimental centerline temperature.
-- The model overpredicts CO2 conversion by 10 percentage
-  points at 300 L/h.
 
 ## 7. Conclusion
 
 The one-dimensional reactor model is numerically verified.
-Full experimental validation remains incomplete.
+
 
 The next development stage will introduce two-dimensional
 axial-radial transport to investigate temperature gradients

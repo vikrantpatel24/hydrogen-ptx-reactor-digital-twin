@@ -116,25 +116,8 @@ mesh study can be executed from the phase3 directory:
 Generated meshes and complete solution directories
 are excluded from the repository.
 
-## Limitations
+See the [project limitations](../README.md#limitations) for the scope of the porous-bed verification.
 
-This stage verifies the numerical implementation
-of porous-bed momentum resistance.
-
-It does not yet include:
-
-- Chemical reaction kinetics
-- Species transport
-- Reaction heat generation
-- Wall cooling
-- Variable gas properties
-
-Agreement with the Ergun equation represents numerical
-verification rather than independent experimental
-validation of the reactive reactor.
-
-Separate mesh sensitivity studies will be required for
-temperature fields and species conversion.
 
 ## Next stage
 

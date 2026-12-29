@@ -160,15 +160,9 @@ Most numerical scripts create fresh output directories and refuse to overwrite e
 
 The 150 L/h audit run_phase6_4b.py is intended for the OpenFOAM WSL project layout, and requires the original Phase 3 solution at iteration 135, Phase 5.4 geometry/kinetics helpers and the Phase 6 150 L/h reactive fields at pseudo-times 20 and 25. The published CSVs and figures can be inspected without running OpenFOAM. A full rerun also requires the restored OpenFOAM case archives and solver sources, not just exported result tables.
 
-## 9. Conclusions and limitations
+## 9. Conclusions
 
-Phase 6 provides strong evidence of numerical consistency for the selected simplified benchmark: same-physics Python and OpenFOAM results agree closely, conservation checks pass, and the independently solved low-flow flux case confirms the scaled-flux approximation at one operating point.
-
-The temperature discrepancies are reduced by some of the physical-closure modifications, but the measured conversion at 300 L/h is not reproduced. The original model and its diagnostic variants are preserved rather than tuned to force experimental agreement.
-
-Remaining limitations include the approximate experimental data, ambiguous feed specification, homogeneous porous bed, idealized thermocouple geometry, frozen mass flux, single-reaction kinetics with a concentration floor, common/no species diffusivity, and approximate effective heat-transfer closures. The parameter perturbations are not quantified experimental uncertainty intervals. No physical transient validation or full digital twin integration has been demonstrated.
-
-The verified reactor calculations can be used as inputs to a process-level Aspen Plus study, with the experimental discrepancies and uncertainty retained rather than hidden.
+The same-physics Python and OpenFOAM results agree closely, conservation checks pass, and the independently solved low-flow flux case confirms the scaled-flux approximation at one operating point. Some physical-closure modifications reduce temperature discrepancies; the original model and its diagnostic variants are preserved rather than tuned to force experimental agreement. See the [project limitations](../README.md#limitations).
 
 ## References
 

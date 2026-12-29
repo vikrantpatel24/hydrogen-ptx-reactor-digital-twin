@@ -212,14 +212,4 @@ the exported cell and face datasets:
 python src/reactor_model/openfoam_thermal_verification.py
 ```
 
-## 11. Limitations and Next Steps
-
-Phase 4 establishes numerical consistency, temperature
-boundedness and energy conservation for a non-reacting,
-constant-property thermal transport model.
-
-It does not constitute experimental thermal validation
-or verification of reactive temperature hot spots.
-
-The next phase introduces chemical species transport,
-methanation kinetics and exothermic reaction heat sources.
+The next phase introduces chemical species transport, methanation kinetics and exothermic reaction heat sources. See the [project limitations](../README.md#limitations).

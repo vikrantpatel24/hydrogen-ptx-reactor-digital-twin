@@ -79,7 +79,7 @@ profile contains within-layer volume averages, while conversion uses fluxes.
 * Same-mesh differences: below 0.02 percentage points in conversion, 0.02 K
   peak error, one axial cell in peak location, 0.01 K volume-weighted RMSE in T
   and 1e-4 in YCO2. These are engineering checks for implementation agreement.
-  A PASS supplies no evidence of mesh independence or experimental accuracy.
+  See the [project limitations](../../../../README.md#limitations) for the scope of these checks.
   Near-depletion conversion depends on the kinetic regularization. The entry
   CO2_out_flux_weighted is a mass fraction. Inspect it instead of treating a
   rounded 100% as exact.

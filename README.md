@@ -4,7 +4,7 @@ Python and OpenFOAM models of catalytic CO₂ methanation in a wall-cooled fixed
 
 - At 300 L/h, the measured conversion is 90%, the published 2D model gives 94%, and my 2D Python and OpenFOAM models give 99.66% and 99.64%, respectively.
 - At 150 L/h, all models and the measured result are close to 100% conversion (reported precision).
-- The conservation tests and cross-code comparisons support numerical consistency, but the experimental conversion gap at 300 L/h remains unresolved.
+- Conservation tests and cross-code comparisons support numerical consistency.
 
 ![Conversion comparison at 150 and 300 L/h](results/phase2/conversion_validation_2d.png)
 
@@ -50,13 +50,13 @@ The next step is to reproduce the published plug-flow and radial-energy formulat
 | 3 | [Porous-flow verification](documentation/phase3_isothermal_methodology.md); pressure drop agrees with Ergun to about 0.054% |
 | 4 | [Thermal transport verification](documentation/phase4_thermal_methodology.md); conservative face flux transfer and independent Python solution |
 | 5 | [Coupled reactive OpenFOAM](documentation/phase5_reactive_methodology.md); stoichiometric species closure, heat release and conservation |
-| 6 | [Mesh, operating-flow and model-form diagnostics](documentation/phase6_methodology.md); conversion discrepancy remains |
+| 6 | [Mesh, operating-flow and model-form diagnostics](documentation/phase6_methodology.md) |
 
 [Phase 3 and 4 verification tables](documentation/phase3_phase4_verification.md)
 
 ![Calculated reactive temperature and conversion profiles](results/phase5/reactive_postprocessing/temperature_conversion.png)
 
-The reactive 9,000-cell wedge uses conservative frozen flow fields at 300 L/h. With no species diffusion, its maximum cell temperature is 456.29 K and conversion is 99.635%. Species and energy balance errors are below 0.1%. Temperature errors against estimated experimental centerline points are 6.82 K at 300 L/h and 5.78 K at 150 L/h. Agreement with the independent same-mesh Python calculation tests the discretized equations; it does not establish physical accuracy.
+The reactive 9,000-cell wedge uses conservative frozen flow fields at 300 L/h. With no species diffusion, its maximum cell temperature is 456.29 K and conversion is 99.635%. Species and energy balance errors are below 0.1%. Temperature errors against estimated experimental centerline points are 6.82 K at 300 L/h and 5.78 K at 150 L/h.
 
 ## Reproducing the calculations
 
@@ -85,13 +85,17 @@ For a complete baseline 300 L/h coupled calculation, initialize OpenFOAM v2312 w
 bash openfoam/phase5/04_coupled_reactive_300Lh/run_001/Allrun
 ```
 
-The helper copies the committed mesh, initial conditions, dictionaries and solver source into a fresh directory, compiles the solver and runs the no-diffusion case. It does not modify the archived solution. The helper has not yet been rerun from a clean checkout. See the [archived case README](openfoam/phase5/04_coupled_reactive_300Lh/run_001/README.md) for physics, output interpretation and verification details.
+The helper copies the committed mesh, initial conditions, dictionaries and solver source into a fresh directory, compiles the solver and runs the no-diffusion case. It does not modify the archived solution. See the [archived case README](openfoam/phase5/04_coupled_reactive_300Lh/run_001/README.md) for physics, output interpretation and verification details.
 
-For Phase 6, the CSV files, verification records and figures are in `results/phase6/`; its methodology describes the operating-flow and physical-closure tests. Full Phase 6 case regeneration is not currently packaged.
+For Phase 6, the CSV files, verification records and figures are in `results/phase6/`; its methodology describes the operating-flow and physical-closure tests.
 
 ## Limitations
 
-Homogeneous porous bed, simplified wall heat transfer, frozen flow fields and simplified species transport are the main approximations. The baseline uses constant gas properties. Experimental temperatures were estimated from published figures. Aspen Plus integration and online or dynamic digital-twin functionality have not been implemented.
+- The 300 L/h conversion discrepancy remains unresolved. Experimental temperature points were estimated from published figures, and bed-average or near-axis values do not exactly match experimental centerline measurements. Radial temperature profiles still need quantitative comparison; the feed specification and kinetic validity range also require checking.
+- The 1D model omits radial gradients; the reduced-order 2D model uses constant gas properties, simplified wall and radial heat-transfer coefficients, assumed porosity, negligible pressure drop, no radial species exchange and no axial thermal dispersion. Catalyst-pellet diffusion and film resistance are not independently modelled. Local packing around the thermocouple is idealized.
+- The reactive CFD baseline uses a homogeneous porous bed, frozen hydrodynamics and gas properties, constant reaction enthalpy, one reversible reaction with concentration regularization, and common/no species diffusivity. Reconstructed species do not resolve independent transport. Phase 6 property and heat-transfer perturbations are diagnostics, not quantified uncertainty intervals.
+- The Ergun, non-reacting thermal and cross-code benchmarks verify the discretized equations, not experimental predictive accuracy or fully mesh-independent reactive hotspots. Phase 3 is isothermal and Phase 4 is non-reacting; local pseudo-time is not physical startup.
+- The baseline Allrun workflow has not yet been rerun from a clean checkout; full Phase 6 regeneration is not packaged. Aspen Plus integration and online or dynamic digital-twin functionality have not been implemented.
 
 ## Reference
 
