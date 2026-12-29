@@ -1,17 +1,17 @@
 """
-Hydrogen Powr-to-X Reactor Digital Twin
+CO2 Methanation Reactor Model
 Phase 1: Reactor Geometry
 
 Reference:
 Martinez Mollina, Kern & Jess (2016)
-DOI: 10.1002/ceat.201500624
+DOI: 10.1002/ceat.201500614
 """
 
 
 import numpy as np
 
 # Laboratory reactor geometry
-# Initial reference case: 2 cm diameter, 0.8 m bed length
+# Figure 4 reference: 4 cm diameter; Table 1 bed length 0.9 m
 
 reactor_diameter = 0.04  # m
 reactor_length = 0.9     # m

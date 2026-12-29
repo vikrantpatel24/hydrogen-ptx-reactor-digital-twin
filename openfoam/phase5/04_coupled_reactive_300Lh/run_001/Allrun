@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d "$HOME/methanation-300Lh.XXXXXX")
+echo "Run directory: $work"
+cp -r "$here/packedBedThermalFoam" "$work/"
+mkdir -p "$work/case" "$work/bin"
+cp -r "$here/no_diffusion/0" "$here/no_diffusion/constant" "$here/no_diffusion/system" "$work/case/"
+export FOAM_USER_APPBIN="$work/bin"
+(cd "$work/packedBedThermalFoam" && wmake 2>&1 | tee "$work/log.wmake")
+cd "$work/case"
+checkMesh -allGeometry -allTopology 2>&1 | tee log.checkMesh
+"$FOAM_USER_APPBIN/packedBedThermalFoam" 2>&1 | tee log.packedBedThermalFoam
+echo "Results: $work/case"
